@@ -137,9 +137,6 @@
   "failedText": {
     "message": "全問正解が必要です。解説を読み、コードを見直してから、新しい問題に挑戦してください。"
   },
-  "readCode": {
-    "message": "コードを見直す"
-  },
   "newQuiz": {
     "message": "新しい問題に挑戦"
   },
@@ -232,5 +229,23 @@
   },
   "oHttps": {
     "message": "httpsを使用してください。httpは、このコンピューター上のサーバーでのみ使えます。"
+  },
+  "history": {
+    "message": "間違えた問題"
+  },
+  "historyHelp": {
+    "message": "直近100回までの不合格で間違えた問題です。このブラウザーにのみ保存されます。"
+  },
+  "historyEmpty": {
+    "message": "間違えた問題はありません。"
+  },
+  "historyAll": {
+    "message": "すべてのPRを表示"
+  },
+  "historyClear": {
+    "message": "すべて削除"
+  },
+  "historyClearAsk": {
+    "message": "間違えた問題の履歴をすべて削除しますか？"
   }
 }

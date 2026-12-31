@@ -32,8 +32,11 @@ To add a language, copy `_locales/en/messages.json` to `_locales/<code>/` and tr
 
 ## How it works
 
-- Clicking Approve or Merge opens the quiz first. Comments, change requests and revoking an approval are not blocked.
+- Clicking Approve or Merge opens the quiz first, in Chrome's side panel, so you can read the code while you answer. Comments, change requests and revoking an approval are not blocked.
 - One wrong answer means reading the explanations and trying new questions.
+- If you move to another page or the button changes while you answer, press Approve or Merge once more after passing.
+- Until you submit, closing the quiz or restarting Chrome keeps the same questions and your chosen answers. You can also ask for new questions.
+- Questions you got wrong stay under **Past mistakes**, opened from the quiz or settings (last 100 failed attempts).
 - A pass is tied to the diff. New commits need a new quiz.
 - Each question quotes a line of code, and is dropped if that line is not in the diff. The AI can still mark the wrong answer as correct.
 - Lock files, source maps, snapshots, SVGs and binary files are not quizzed. The quiz lists them, and a PR with nothing else passes with a notice.

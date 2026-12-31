@@ -27,7 +27,8 @@ test('동의 → 오답은 막힘 → 전부 정답은 통과 → 새 커밋이�
   await send({ type: 'consent', pr, baseUrl: 'https://old.example/v1' });
   assert.match((await send({ type: 'quiz', pr })).error, /not agreed/, '보여준 주소와 설정이 다르면 보내지 않는다');
   await send({ type: 'consent', pr, baseUrl: settings.baseUrl });
-  assert.equal(await send({ type: 'status', pr }, 'https://evil.example'), undefined, '다른 사이트의 PR은 읽지 않는다');
+  assert.equal(await send({ type: 'grade', pr }, pr.origin), undefined, '웹페이지 쪽에서는 퀴즈를 여는 것만 된다');
+  assert.equal(await send({ type: 'gate', pr, action: 'merge' }, 'https://evil.example'), undefined, '다른 사이트의 PR은 열지 않는다');
 
   let z = await quiz();
   assert.deepEqual(Object.keys(z.questions[0]), ['question', 'options'], '정답은 페이지로 보내지 않는다');
@@ -36,8 +37,15 @@ test('동의 → 오답은 막힘 → 전부 정답은 통과 → 새 커밋이�
 
   assert.equal((await send({ type: 'grade', pr, id: z.id, answers: pick(z, 2) })).data.passed, false);
   assert.equal((await send({ type: 'status', pr })).data.passed, false);
+  const [attempt] = chrome.storage.local.data.history;
+  assert.deepEqual([attempt.key, attempt.url, attempt.right, attempt.total], [pr.key, 'https://github.com/o/r/pull/1', 2, 3]);
+  assert.deepEqual(attempt.wrong.map((q) => [q.question, q.options[q.mine], q.options[q.answer]]), [['Q3', 'b', 'right']], '틀린 문제만 남긴다');
+  await send({ type: 'history', pr });
+  assert.equal(chrome.tabs.opened.at(-1), 'chrome-extension://test/src/history.html#' + encodeURIComponent(pr.key));
 
   z = await quiz();
+  assert.equal(z.missed, true);
+  assert.deepEqual(z.answers, [], '새 문제에 옛 답을 채우지 않는다');
   assert.equal(modelCalls, 2, '틀리면 새 문제를 만든다');
   assert.equal((await send({ type: 'grade', pr, id: z.id, answers: pick(z) })).data.passed, true);
   assert.equal((await send({ type: 'status', pr })).data.passed, true);
@@ -60,6 +68,35 @@ test('만드는 중에 다시 열어도 퀴즈는 하나이고, 지난 퀴즈로
   assert.equal(a.id, b.id);
   assert.equal((await send({ type: 'grade', pr, id: 'old', answers: pick(a) })).ok, false);
   assert.equal((await send({ type: 'grade', pr, id: a.id, answers: pick(b) })).data.passed, true);
+});
+
+test('제출 전에는 크롬을 껐다 켜도 같은 문제와 고른 답을 주고, 새 문제를 고르면 바꾼다', async () => {
+  line = 'const a = 4;';
+  const a = await quiz();
+  await send({ type: 'draft', pr, id: a.id, answers: [1, null, 2] });
+  for (const k in chrome.storage.session.data) delete chrome.storage.session.data[k]; // 크롬 재시작
+  const before = modelCalls;
+  const b = await quiz();
+  assert.equal(modelCalls, before);
+  assert.equal(b.id, a.id);
+  assert.deepEqual(b.answers, [1, null, 2]);
+  const c = (await send({ type: 'quiz', pr, fresh: true })).data;
+  assert.equal(modelCalls, before + 1);
+  assert.notEqual(c.id, a.id);
+  assert.deepEqual(c.answers, []);
+  assert.equal((await quiz()).id, c.id);
+  line = 'const a = 5;';
+  assert.notEqual((await quiz()).id, c.id, '변경 내용이 바뀌면 새 문제를 만든다');
+});
+
+test('누르면 그 탭의 사이드 패널을 열고, 못 열면 작은 창으로 연다', async () => {
+  assert.equal((await send({ type: 'gate', pr, action: 'merge' })).ok, true);
+  assert.deepEqual(chrome.sidePanel.opened, [1]);
+  assert.equal(chrome.storage.session.data['gate:1'].action, 'merge');
+  assert.deepEqual(chrome.windows.opened, []);
+  chrome.sidePanel.broken = true;
+  assert.equal((await send({ type: 'gate', pr, action: 'merge' })).ok, true);
+  assert.deepEqual(chrome.windows.opened, ['chrome-extension://test/src/panel.html?tab=1']);
 });
 
 test('업데이트로 등록이 지워져도 회사용 사이트를 되살린다', async () => {

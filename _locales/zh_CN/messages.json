@@ -137,9 +137,6 @@
   "failedText": {
     "message": "必须全部答对。请阅读解析，重新查看代码，然后尝试新题目。"
   },
-  "readCode": {
-    "message": "重新查看代码"
-  },
   "newQuiz": {
     "message": "尝试新题目"
   },
@@ -232,5 +229,23 @@
   },
   "oHttps": {
     "message": "请使用 https。只有本机上的服务器才允许使用 http。"
+  },
+  "history": {
+    "message": "错题记录"
+  },
+  "historyHelp": {
+    "message": "最近 100 次未通过测验中的错题。仅保存在此浏览器中。"
+  },
+  "historyEmpty": {
+    "message": "暂无错题。"
+  },
+  "historyAll": {
+    "message": "显示所有 PR"
+  },
+  "historyClear": {
+    "message": "全部删除"
+  },
+  "historyClearAsk": {
+    "message": "要删除所有错题记录吗？"
   }
 }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PR Quiz Gate</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d9d9e0, #43484e); --sub: light-dark(#60646c, #b0b4ba); --main: light-dark(#0b62d6, #70b8ff);
+    --soft: light-dark(#f4f5f7, #212225); --good: light-dark(#18794e, #3dd68c); --bad: light-dark(#ce2c31, #ff9592); }
+  body { font: 15px/1.6 system-ui, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; overflow-wrap: anywhere; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin: 0; } h3 { font-size: 15px; margin: 20px 0 8px; }
+  small, .help { color: var(--sub); } a { color: var(--main); }
+  article { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 20px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 10px; justify-content: space-between; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; margin-top: 6px; }
+  li b { font-size: 13px; white-space: nowrap; }
+  .right { border-color: var(--good); } .right b { color: var(--good); } .wrong { border-color: var(--bad); } .wrong b { color: var(--bad); }
+  pre { font: 12.5px/1.5 ui-monospace, monospace; white-space: pre-wrap; background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+  button { font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+  [hidden] { display: none; }
+</style>
+<h1 data-t="history"></h1>
+<p class="help" data-t="historyHelp"></p>
+<p><a id="all" href="#" data-t="historyAll" hidden></a></p>
+<button id="clear" data-t="historyClear" hidden></button>
+<div id="list"></div>
+<script type="module" src="history.js"></script>
+</html>

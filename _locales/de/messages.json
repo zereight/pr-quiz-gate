@@ -137,9 +137,6 @@
   "failedText": {
     "message": "Alle Antworten müssen richtig sein. Lies die Erklärungen, sieh dir den Code noch einmal an und versuche es dann mit neuen Fragen."
   },
-  "readCode": {
-    "message": "Code noch einmal ansehen"
-  },
   "newQuiz": {
     "message": "Mit neuen Fragen versuchen"
   },
@@ -232,5 +229,23 @@
   },
   "oHttps": {
     "message": "Verwende https. Einfaches http ist nur für einen Server auf diesem Computer erlaubt."
+  },
+  "history": {
+    "message": "Frühere Fehler"
+  },
+  "historyHelp": {
+    "message": "Falsch beantwortete Fragen aus deinen letzten 100 nicht bestandenen Versuchen. Nur in diesem Browser gespeichert."
+  },
+  "historyEmpty": {
+    "message": "Noch keine Fehler."
+  },
+  "historyAll": {
+    "message": "Alle PRs anzeigen"
+  },
+  "historyClear": {
+    "message": "Alle löschen"
+  },
+  "historyClearAsk": {
+    "message": "Alle früheren Fehler löschen?"
   }
 }

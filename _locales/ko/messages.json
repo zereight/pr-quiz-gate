@@ -137,9 +137,6 @@
   "failedText": {
     "message": "모두 맞혀야 합니다. 해설을 읽고 코드를 다시 본 뒤 새 문제로 도전하세요."
   },
-  "readCode": {
-    "message": "코드 다시 보기"
-  },
   "newQuiz": {
     "message": "새 문제 풀기"
   },
@@ -232,5 +229,23 @@
   },
   "oHttps": {
     "message": "https 주소를 넣으세요. http는 이 컴퓨터에서 도는 서버만 됩니다."
+  },
+  "history": {
+    "message": "틀린 내역"
+  },
+  "historyHelp": {
+    "message": "최근에 통과하지 못한 100회까지, 틀린 문제를 보여줍니다. 이 브라우저에만 저장됩니다."
+  },
+  "historyEmpty": {
+    "message": "틀린 문제가 없습니다."
+  },
+  "historyAll": {
+    "message": "모든 PR 보기"
+  },
+  "historyClear": {
+    "message": "모두 삭제"
+  },
+  "historyClearAsk": {
+    "message": "틀린 내역을 모두 삭제할까요?"
   }
 }

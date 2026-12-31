@@ -6,7 +6,8 @@
   "minimum_chrome_version": "126",
   "permissions": [
     "storage",
-    "scripting"
+    "scripting",
+    "sidePanel"
   ],
   "host_permissions": [
     "https://github.com/*",

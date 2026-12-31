@@ -11,7 +11,10 @@ The developer runs no server for this extension and receives no data from it. Th
 | Title, description and diff of the pull request you approve or merge | To write the quiz | The AI server you chose in settings, after you agree once per repository |
 | API key | To sign in to that AI server | That AI server only |
 | Settings, agreed repositories, added site addresses, and a hash of each diff you passed | To remember your choices and passes | Stays in your browser |
-| Current quiz and recent questions | To grade answers and avoid repeats | Stays in memory until the browser closes. Recent questions are also sent to the AI server when you ask for a new quiz |
+| Unfinished quiz, including quoted lines of code, and the answers you chose | To let you continue later and to grade answers | Stays in your browser until you submit it or it is replaced by a new quiz |
+| Questions you got wrong, including quoted lines of code, from your last 100 failed attempts | To show your past mistakes | Stays in your browser until you delete it |
+| Title and description of the pull request being quizzed | To hand them to the side panel | Stays in memory until the browser closes |
+| Recent questions | To avoid repeats | Stays in memory until the browser closes. Also sent to the AI server when a new quiz is made |
 
 The diff is downloaded from GitHub, GitLab or Bitbucket with your existing sign-in. The extension does not read or store your password or cookies.
 
@@ -21,7 +24,7 @@ The AI provider handles what it receives under its own policy. If you choose a r
 
 ## Your control
 
-Removing the extension deletes everything it stored. To stop sending data, turn the extension off.
+You can delete past mistakes on their page. Removing the extension deletes everything it stored. To stop sending data, turn the extension off.
 
 ## Limited Use
 

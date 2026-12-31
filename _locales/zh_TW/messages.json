@@ -137,9 +137,6 @@
   "failedText": {
     "message": "必須全部答對。請閱讀解析，重新查看程式碼，然後嘗試新題目。"
   },
-  "readCode": {
-    "message": "重新查看程式碼"
-  },
   "newQuiz": {
     "message": "嘗試新題目"
   },
@@ -232,5 +229,23 @@
   },
   "oHttps": {
     "message": "請使用 https。只有這台電腦上的伺服器才允許使用 http。"
+  },
+  "history": {
+    "message": "錯題記錄"
+  },
+  "historyHelp": {
+    "message": "最近 100 次未通過測驗中的錯題。僅儲存在此瀏覽器中。"
+  },
+  "historyEmpty": {
+    "message": "目前沒有錯題。"
+  },
+  "historyAll": {
+    "message": "顯示所有 PR"
+  },
+  "historyClear": {
+    "message": "全部刪除"
+  },
+  "historyClearAsk": {
+    "message": "要刪除所有錯題記錄嗎？"
   }
 }

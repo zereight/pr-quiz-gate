@@ -17,12 +17,14 @@ async function get(url, accept) {
   return res;
 }
 
+const prUrl = (pr) => pr.origin + '/' + pr.repo + { github: '/pull/', gitlab: '/-/merge_requests/', bitbucket: '/pull-requests/' }[pr.platform] + pr.number;
+
 const bitbucketApi = (pr) => pr.origin + '/!api/2.0/repositories/' + pr.repo + '/pullrequests/' + pr.number;
 
 async function fetchDiff(pr) {
   const url = {
-    github: () => pr.origin + '/' + pr.repo + '/pull/' + pr.number + '.diff',
-    gitlab: () => pr.origin + '/' + pr.repo + '/-/merge_requests/' + pr.number + '.diff',
+    github: () => prUrl(pr) + '.diff',
+    gitlab: () => prUrl(pr) + '.diff',
     bitbucket: () => bitbucketApi(pr) + '/diff',
   }[pr.platform]();
   const res = await get(url, 'text/plain, */*');
@@ -54,32 +56,40 @@ async function status(pr) {
 
 const notQuizzed = ({ skipped }) => skipped.length && t('notQuizzed', skipped.length, skipped.slice(0, 5).join(', ') + (skipped.length > 5 ? ', …' : ''));
 
-const publicQuiz = (quiz) => ({
-  id: quiz.id,
-  questions: quiz.questions.map(({ question, options }) => ({ question, options })),
-  cut: quiz.cut, files: quiz.files, notQuizzed: notQuizzed(quiz) || '',
-});
+const readHistory = () => read(local, 'history', []);
+
+// 정답은 빼고, 전에 고른 답과 이 PR에서 틀린 적이 있는지를 함께 준다.
+const publicQuiz = async (pr, quiz) => {
+  const draft = await read(local, 'draft:' + pr.key, null);
+  return {
+    id: quiz.id,
+    answers: draft?.id === quiz.id ? draft.answers : [],
+    missed: (await readHistory()).some((a) => a.key === pr.key),
+    questions: quiz.questions.map(({ question, options }) => ({ question, options })),
+    cut: quiz.cut, files: quiz.files, notQuizzed: notQuizzed(quiz) || '',
+  };
+};
 
 // 만드는 중에 창을 닫았다 열거나 두 탭에서 열어도 퀴즈는 하나만 만든다.
 const making = new Map();
-function makeQuiz(pr) {
-  if (!making.has(pr.key)) making.set(pr.key, buildQuiz(pr).finally(() => making.delete(pr.key)));
+function makeQuiz(pr, fresh) {
+  if (!making.has(pr.key)) making.set(pr.key, buildQuiz(pr, fresh).finally(() => making.delete(pr.key)));
   return making.get(pr.key);
 }
 
-async function buildQuiz(pr) {
+async function buildQuiz(pr, fresh) {
   const settings = await getSettings();
   if (await read(local, 'consent:' + pr.repoKey, null) !== settings.baseUrl) throw new AppError('errConsent');
   const { hash, prepared } = await inspect(pr, settings.provider === 'ollama' ? 24_000 : undefined);
-  // 창을 닫았다 열어도 같은 문제를 준다.
-  const open = await read(session, 'quiz:' + pr.key, null);
-  if (open?.hash === hash) return publicQuiz(open);
+  // 제출하거나 새 문제를 고르기 전에는, 창을 닫거나 크롬을 껐다 켜도 같은 문제를 준다.
+  const open = await read(local, 'quiz:' + pr.key, null);
+  if (!fresh && open?.hash === hash) return publicQuiz(pr, open);
 
   let { title, description } = pr;
   if (pr.platform === 'bitbucket') {
     ({ title, description } = await (await get(bitbucketApi(pr), 'application/json')).json());
   }
-  const avoid = await read(session, 'asked:' + pr.key, []);
+  const avoid = [...await read(session, 'asked:' + pr.key, []), ...(open?.questions || []).map((q) => q.question)].slice(-20);
   const messages = buildMessages({ title, description, diff: prepared.text, count: settings.count, language: settings.language, avoid });
   // 한 요청이 5분을 넘으면 크롬이 서비스 워커를 끝내므로, 두 번의 시도를 합쳐 4분으로 제한한다.
   const signal = AbortSignal.timeout(240_000);
@@ -91,27 +101,31 @@ async function buildQuiz(pr) {
       return attempt(); // 형식이 틀린 답만 한 번 더 받는다.
     });
     const quiz = { id: crypto.randomUUID(), hash, questions, cut: prepared.cut, skipped: prepared.skipped, files: prepared.paths.length };
-    await session.set({ ['quiz:' + pr.key]: quiz });
-    return publicQuiz(quiz);
+    await local.set({ ['quiz:' + pr.key]: quiz });
+    return publicQuiz(pr, quiz);
   } finally {
     clearInterval(keepAlive);
   }
 }
 
 async function grade(pr, id, answers) {
-  const quiz = await read(session, 'quiz:' + pr.key, null);
+  const quiz = await read(local, 'quiz:' + pr.key, null);
   if (!quiz || quiz.id !== id) throw new AppError('errExpired');
   const results = quiz.questions.map((q, i) => ({
     correct: answers[i] === q.answer, answer: q.answer, explanation: q.explanation, file: q.file, evidence: q.evidence,
   }));
   const passed = results.every((r) => r.correct);
-  await session.remove('quiz:' + pr.key);
   if (passed) {
     await local.set({ ['pass:' + pr.key]: { hash: quiz.hash, at: Date.now() } });
   } else {
     const asked = await read(session, 'asked:' + pr.key, []);
     await session.set({ ['asked:' + pr.key]: [...asked, ...quiz.questions.map((q) => q.question)].slice(-20) });
+    const wrong = quiz.questions.map((q, i) => ({ ...q, mine: answers[i] })).filter((q) => q.mine !== q.answer);
+    const attempt = { key: pr.key, url: prUrl(pr), at: Date.now(), right: results.length - wrong.length, total: results.length, wrong };
+    await local.set({ history: [...await readHistory(), attempt].slice(-100) });
   }
+  await local.remove('quiz:' + pr.key);
+  await local.remove('draft:' + pr.key);
   return { passed, results };
 }
 
@@ -121,14 +135,43 @@ function explain(e) {
   return /failed to fetch|fetch failed/i.test(e.message) ? t('errNetwork') : e.message;
 }
 
+// 페이지를 가리지 않게 크롬 사이드 패널에 연다. open()은 누른 직후에만 되므로 그 앞에서 아무것도 기다리지 않는다.
+async function openPanel({ pr, action }, tabId) {
+  const path = 'src/panel.html?tab=' + tabId;
+  const saved = session.set({ ['gate:' + tabId]: { pr, action, at: Date.now() } });
+  const opened = (async () => {
+    chrome.sidePanel.setOptions({ tabId, path, enabled: true });
+    await chrome.sidePanel.open({ tabId });
+  })();
+  opened.catch(() => {}); // 아래에서 처리한다.
+  await saved;
+  try {
+    await opened;
+  } catch {
+    // 사이드 패널이 없는 브라우저에서는 작은 창으로 연다.
+    const url = chrome.runtime.getURL(path);
+    if (!(await chrome.runtime.getContexts({ documentUrls: [url] })).length) await chrome.windows.create({ url, type: 'popup', width: 440, height: 800 });
+  }
+  return {};
+}
+
 const HANDLERS = {
+  gate: (m, sender) => openPanel(m, sender.tab.id),
   status: (m) => status(m.pr),
   consent: async (m) => {
     // 화면에 보여준 주소에만 동의한 것이다. 그사이 설정이 바뀌었으면 퀴즈 만들기에서 거절된다.
     await local.set({ ['consent:' + m.pr.repoKey]: m.baseUrl });
     return {};
   },
-  quiz: (m) => makeQuiz(m.pr),
+  quiz: (m) => makeQuiz(m.pr, m.fresh),
+  draft: async (m) => {
+    await local.set({ ['draft:' + m.pr.key]: { id: m.id, answers: m.answers } });
+    return {};
+  },
+  history: async (m) => {
+    await chrome.tabs.create({ url: chrome.runtime.getURL('src/history.html') + '#' + encodeURIComponent(m.pr.key) });
+    return {};
+  },
   grade: (m) => grade(m.pr, m.id, m.answers),
   models: (m) => listModels(m.settings),
   test: async (m) => {
@@ -141,11 +184,9 @@ const HANDLERS = {
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   const handler = HANDLERS[message?.type];
-  // 설정 화면 전용 요청은 웹페이지에 붙은 스크립트에서 받지 않는다.
-  if (!handler || (['models', 'test'].includes(message.type) && sender.origin !== location.origin)) return false;
-  // 다른 사이트의 주소를 대신 읽어 달라는 요청은 받지 않는다.
-  if (message.pr && message.pr.origin !== sender.origin) return false;
-  handler(message).then(
+  // 웹페이지에 붙은 스크립트는 자기 사이트의 PR로 퀴즈를 여는 것만 할 수 있다. 나머지는 확장 화면에서만 받는다.
+  if (!handler || sender.origin !== (message.type === 'gate' ? message.pr.origin : location.origin)) return false;
+  handler(message, sender).then(
     (data) => reply({ ok: true, data }),
     (e) => reply({ ok: false, error: explain(e) }),
   );

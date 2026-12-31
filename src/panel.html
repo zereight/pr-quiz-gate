@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PR Quiz Gate</title>
+<style>
+  :root { color-scheme: light dark; --fg: light-dark(#1c2024, #edeef0); --sub: light-dark(#60646c, #b0b4ba); --bg: light-dark(#fff, #18191b);
+    --line: light-dark(#d9d9e0, #43484e); --soft: light-dark(#f4f5f7, #212225); --main: light-dark(#0b62d6, #70b8ff); --on-main: light-dark(#fff, #111113);
+    --good: light-dark(#18794e, #3dd68c); --bad: light-dark(#ce2c31, #ff9592);
+    font: 15px/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  body { display: flex; flex-direction: column; height: 100vh; margin: 0; }
+  header { padding: 16px 16px 0; } h2:focus { outline: none; } h2 { font-size: 18px; line-height: 1.4; margin: 0; }
+  .sub { color: var(--sub); font-size: 13px; margin: 4px 0 0; overflow-wrap: anywhere; }
+  main { flex: 1; padding: 16px; overflow: auto; overflow-wrap: anywhere; } main p { margin: 0 0 12px; white-space: pre-line; }
+  footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+  footer .sub { flex: 1 0 100%; margin: 0; }
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; } legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+  label { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; margin-top: 6px; cursor: pointer; }
+  label:hover { background: var(--soft); } label:has(:checked) { border-color: var(--main); background: var(--soft); }
+  label:has(:focus-visible), button:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+  input { accent-color: var(--main); margin: 0; flex: none; }
+  fieldset.done label { cursor: default; } label.right { border-color: var(--good) !important; } label.wrong { border-color: var(--bad) !important; }
+  .tag { margin-left: auto; font-size: 13px; font-weight: 600; white-space: nowrap; } .right .tag { color: var(--good); } .wrong .tag { color: var(--bad); }
+  .why { background: var(--soft); border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: 14px; }
+  code { display: block; font: 12.5px/1.5 ui-monospace, monospace; color: var(--sub); margin-top: 6px; }
+  kbd { font: .9em ui-monospace, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  button { font: inherit; font-weight: 600; padding: 7px 16px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+  button.main { background: var(--main); border-color: var(--main); color: var(--on-main); } button:disabled { opacity: .45; cursor: default; }
+</style>
+<header><h2 id="title" tabindex="-1"></h2><p class="sub" id="sub"></p></header>
+<main id="main"></main>
+<footer id="foot"></footer>
+<script type="module" src="panel.js"></script>
+</html>
