@@ -1,0 +1,236 @@
+{
+  "appDesc": {
+    "message": "答对关于 PR 的测验后，才能批准或合并。支持 GitHub、GitLab 和 Bitbucket。"
+  },
+  "settingsTitle": {
+    "message": "PR Quiz Gate 设置"
+  },
+  "approve": {
+    "message": "批准"
+  },
+  "merge": {
+    "message": "合并"
+  },
+  "errUpdated": {
+    "message": "扩展程序已更新，请重新加载此页面。"
+  },
+  "errNoReply": {
+    "message": "扩展程序没有响应。"
+  },
+  "errDiffHttp": {
+    "message": "无法加载变更内容（HTTP $1）。请检查登录状态、访问权限和 PR 大小。"
+  },
+  "errDiffPage": {
+    "message": "返回的变更内容为空或是其他页面。请确认您已登录。"
+  },
+  "errAi": {
+    "message": "AI 服务器错误（HTTP $1）：$2"
+  },
+  "errConsent": {
+    "message": "您尚未同意发送此仓库的代码。"
+  },
+  "errExpired": {
+    "message": "此测验已过期，请重新生成。"
+  },
+  "errTimeout": {
+    "message": "AI 未在规定时间内响应。"
+  },
+  "errNetwork": {
+    "message": "无法连接服务器。请检查 AI 服务器地址和网络。"
+  },
+  "errNoJson": {
+    "message": "模型没有返回测验。请重试或选择其他模型。"
+  },
+  "errFew": {
+    "message": "需要 $2 道题，但只有 $1 道可用。请重试或选择其他模型。"
+  },
+  "noteNothing": {
+    "message": "没有可出题的代码变更，因此无需测验即可通过。"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "openSettings": {
+    "message": "打开设置"
+  },
+  "submit": {
+    "message": "提交"
+  },
+  "failTitle": {
+    "message": "测验无法继续"
+  },
+  "stillBlocked": {
+    "message": "“$1”仍处于锁定状态。"
+  },
+  "pressAgain": {
+    "message": "已通过。页面重新绘制了按钮，请再点一次“$1”。"
+  },
+  "seconds": {
+    "message": "$1 秒"
+  },
+  "checkingTitle": {
+    "message": "正在检查"
+  },
+  "checkingText": {
+    "message": "正在查看此 PR 的最新变更。"
+  },
+  "setupTitle": {
+    "message": "请先选择 AI"
+  },
+  "setupText": {
+    "message": "测验由 AI 编写。请在设置中选择服务商和模型，然后再次点击“$1”。"
+  },
+  "consentTitle": {
+    "message": "要将此仓库的代码发送给 AI 吗？"
+  },
+  "consentText": {
+    "message": "为了生成测验，PR 的标题、描述和变更的代码会发送到下面的 AI 服务器。如果是公司代码，请先确认是否允许。"
+  },
+  "consentWhere": {
+    "message": "服务器：$1\n模型：$2\n仓库：$3"
+  },
+  "consentRelay": {
+    "message": "此服务器可能会把请求转发给其他 AI 服务。如果转发，代码也会发送到那里。"
+  },
+  "consentOnce": {
+    "message": "每个仓库只询问一次；更换 AI 服务器后会再次询问。"
+  },
+  "consentYes": {
+    "message": "同意并生成测验"
+  },
+  "makingTitle": {
+    "message": "正在生成测验"
+  },
+  "makingText": {
+    "message": "AI 正在阅读变更并编写题目。"
+  },
+  "answered": {
+    "message": "已回答 $1/$2 题"
+  },
+  "partial": {
+    "message": "PR 较大：$2 个文件中有 $1 个只使用了开头部分来出题。"
+  },
+  "solveTitle": {
+    "message": "全部答对才能解锁“$1”"
+  },
+  "right": {
+    "message": "正确答案"
+  },
+  "mine": {
+    "message": "您的答案"
+  },
+  "passedTitle": {
+    "message": "已通过"
+  },
+  "carryOn": {
+    "message": "继续：$1"
+  },
+  "scoreTitle": {
+    "message": "答对 $1/$2 题"
+  },
+  "failedText": {
+    "message": "必须全部答对。请阅读解析，重新查看代码，然后尝试新题目。"
+  },
+  "readCode": {
+    "message": "重新查看代码"
+  },
+  "newQuiz": {
+    "message": "尝试新题目"
+  },
+  "oProvider": {
+    "message": "AI 服务商"
+  },
+  "oChoose": {
+    "message": "请选择"
+  },
+  "oCustom": {
+    "message": "其他（兼容 OpenAI）"
+  },
+  "oUrl": {
+    "message": "服务器地址"
+  },
+  "oUrlHelp": {
+    "message": "末尾不要加 /chat/completions。"
+  },
+  "oKey": {
+    "message": "API 密钥"
+  },
+  "oKeyHelp": {
+    "message": "以未加密的方式保存在此浏览器个人资料中，只会发送到所选的 AI 服务器。"
+  },
+  "oGetKey": {
+    "message": "获取密钥"
+  },
+  "oOllama": {
+    "message": "启动 Ollama 时请设置 OLLAMA_ORIGINS=chrome-extension://* 以允许此扩展程序连接，并设置 OLLAMA_CONTEXT_LENGTH=16384 以便读取全部变更。"
+  },
+  "oModel": {
+    "message": "模型"
+  },
+  "oLoad": {
+    "message": "加载模型列表"
+  },
+  "oLoaded": {
+    "message": "找到 $1 个模型。点击模型输入框进行选择。"
+  },
+  "oCount": {
+    "message": "题目数量"
+  },
+  "oLanguage": {
+    "message": "测验语言"
+  },
+  "oSave": {
+    "message": "保存并测试"
+  },
+  "oTesting": {
+    "message": "已保存。正在测试连接…"
+  },
+  "oWorks": {
+    "message": "已保存。AI 已响应，可以开始使用了。"
+  },
+  "oFailed": {
+    "message": "已保存，但测试失败。$1"
+  },
+  "oDenied": {
+    "message": "请允许访问此地址以继续。"
+  },
+  "oSites": {
+    "message": "自托管的 GitHub 或 GitLab"
+  },
+  "oSitesHelp": {
+    "message": "添加您的 GitHub Enterprise 或 GitLab 服务器地址。Bitbucket 仅支持 bitbucket.org。"
+  },
+  "oSite": {
+    "message": "站点地址"
+  },
+  "oAdd": {
+    "message": "添加"
+  },
+  "oRemove": {
+    "message": "移除"
+  },
+  "oAdded": {
+    "message": "已添加。请重新加载已打开的页面。"
+  },
+  "oAddFail": {
+    "message": "无法添加：$1"
+  },
+  "oMagpie": {
+    "message": "请先在此计算机上启动 Magpie。代码会发送到 Magpie 为该模型选用的账号。部分服务商不允许在其他应用中使用订阅账号，因此请选择使用 API 密钥的模型。"
+  },
+  "errEmpty": {
+    "message": "AI 返回了空内容。请选择其他模型。"
+  },
+  "notQuizzed": {
+    "message": "测验未涵盖的文件（$1 个）：$2"
+  },
+  "oHttps": {
+    "message": "请使用 https。只有本机上的服务器才允许使用 http。"
+  }
+}

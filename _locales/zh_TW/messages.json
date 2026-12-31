@@ -1,0 +1,236 @@
+{
+  "appDesc": {
+    "message": "答對關於 PR 的測驗後，才能核准或合併。支援 GitHub、GitLab 和 Bitbucket。"
+  },
+  "settingsTitle": {
+    "message": "PR Quiz Gate 設定"
+  },
+  "approve": {
+    "message": "核准"
+  },
+  "merge": {
+    "message": "合併"
+  },
+  "errUpdated": {
+    "message": "擴充功能已更新，請重新載入此頁面。"
+  },
+  "errNoReply": {
+    "message": "擴充功能沒有回應。"
+  },
+  "errDiffHttp": {
+    "message": "無法載入變更內容（HTTP $1）。請檢查登入狀態、存取權限和 PR 大小。"
+  },
+  "errDiffPage": {
+    "message": "傳回的變更內容是空的，或是其他頁面。請確認您已登入。"
+  },
+  "errAi": {
+    "message": "AI 伺服器錯誤（HTTP $1）：$2"
+  },
+  "errConsent": {
+    "message": "您尚未同意傳送此儲存庫的程式碼。"
+  },
+  "errExpired": {
+    "message": "此測驗已過期，請重新產生。"
+  },
+  "errTimeout": {
+    "message": "AI 未在時限內回應。"
+  },
+  "errNetwork": {
+    "message": "無法連線到伺服器。請檢查 AI 伺服器位址和網路。"
+  },
+  "errNoJson": {
+    "message": "模型沒有傳回測驗。請重試或選擇其他模型。"
+  },
+  "errFew": {
+    "message": "需要 $2 題，但只有 $1 題可用。請重試或選擇其他模型。"
+  },
+  "noteNothing": {
+    "message": "沒有可出題的程式碼變更，因此不需測驗即可通過。"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "retry": {
+    "message": "重試"
+  },
+  "openSettings": {
+    "message": "開啟設定"
+  },
+  "submit": {
+    "message": "提交"
+  },
+  "failTitle": {
+    "message": "測驗無法繼續"
+  },
+  "stillBlocked": {
+    "message": "「$1」仍處於鎖定狀態。"
+  },
+  "pressAgain": {
+    "message": "已通過。頁面重新繪製了按鈕，請再按一次「$1」。"
+  },
+  "seconds": {
+    "message": "$1 秒"
+  },
+  "checkingTitle": {
+    "message": "正在檢查"
+  },
+  "checkingText": {
+    "message": "正在查看此 PR 的最新變更。"
+  },
+  "setupTitle": {
+    "message": "請先選擇 AI"
+  },
+  "setupText": {
+    "message": "測驗由 AI 編寫。請在設定中選擇服務商和模型，然後再按一次「$1」。"
+  },
+  "consentTitle": {
+    "message": "要將此儲存庫的程式碼傳送給 AI 嗎？"
+  },
+  "consentText": {
+    "message": "為了產生測驗，PR 的標題、說明和變更的程式碼會傳送到下方的 AI 伺服器。如果是公司的程式碼，請先確認是否允許。"
+  },
+  "consentWhere": {
+    "message": "伺服器：$1\n模型：$2\n儲存庫：$3"
+  },
+  "consentRelay": {
+    "message": "此伺服器可能會將請求轉送給其他 AI 服務。如果轉送，程式碼也會傳送到那裡。"
+  },
+  "consentOnce": {
+    "message": "每個儲存庫只詢問一次；更換 AI 伺服器後會再次詢問。"
+  },
+  "consentYes": {
+    "message": "同意並產生測驗"
+  },
+  "makingTitle": {
+    "message": "正在產生測驗"
+  },
+  "makingText": {
+    "message": "AI 正在閱讀變更並編寫題目。"
+  },
+  "answered": {
+    "message": "已回答 $1/$2 題"
+  },
+  "partial": {
+    "message": "PR 較大：$2 個檔案中有 $1 個只使用了開頭部分來出題。"
+  },
+  "solveTitle": {
+    "message": "全部答對才能解鎖「$1」"
+  },
+  "right": {
+    "message": "正確答案"
+  },
+  "mine": {
+    "message": "您的答案"
+  },
+  "passedTitle": {
+    "message": "已通過"
+  },
+  "carryOn": {
+    "message": "繼續：$1"
+  },
+  "scoreTitle": {
+    "message": "答對 $1/$2 題"
+  },
+  "failedText": {
+    "message": "必須全部答對。請閱讀解析，重新查看程式碼，然後嘗試新題目。"
+  },
+  "readCode": {
+    "message": "重新查看程式碼"
+  },
+  "newQuiz": {
+    "message": "嘗試新題目"
+  },
+  "oProvider": {
+    "message": "AI 服務商"
+  },
+  "oChoose": {
+    "message": "請選擇"
+  },
+  "oCustom": {
+    "message": "其他（相容 OpenAI）"
+  },
+  "oUrl": {
+    "message": "伺服器位址"
+  },
+  "oUrlHelp": {
+    "message": "結尾不要加 /chat/completions。"
+  },
+  "oKey": {
+    "message": "API 金鑰"
+  },
+  "oKeyHelp": {
+    "message": "以未加密的方式儲存在此瀏覽器設定檔中，只會傳送到所選的 AI 伺服器。"
+  },
+  "oGetKey": {
+    "message": "取得金鑰"
+  },
+  "oOllama": {
+    "message": "啟動 Ollama 時請設定 OLLAMA_ORIGINS=chrome-extension://* 以允許此擴充功能連線，並設定 OLLAMA_CONTEXT_LENGTH=16384 以便讀取全部變更。"
+  },
+  "oModel": {
+    "message": "模型"
+  },
+  "oLoad": {
+    "message": "載入模型清單"
+  },
+  "oLoaded": {
+    "message": "找到 $1 個模型。點選模型欄位進行選擇。"
+  },
+  "oCount": {
+    "message": "題目數量"
+  },
+  "oLanguage": {
+    "message": "測驗語言"
+  },
+  "oSave": {
+    "message": "儲存並測試"
+  },
+  "oTesting": {
+    "message": "已儲存。正在測試連線…"
+  },
+  "oWorks": {
+    "message": "已儲存。AI 已回應，可以開始使用了。"
+  },
+  "oFailed": {
+    "message": "已儲存，但測試失敗。$1"
+  },
+  "oDenied": {
+    "message": "請允許存取此位址以繼續。"
+  },
+  "oSites": {
+    "message": "自架的 GitHub 或 GitLab"
+  },
+  "oSitesHelp": {
+    "message": "新增您的 GitHub Enterprise 或 GitLab 伺服器位址。Bitbucket 僅支援 bitbucket.org。"
+  },
+  "oSite": {
+    "message": "網站位址"
+  },
+  "oAdd": {
+    "message": "新增"
+  },
+  "oRemove": {
+    "message": "移除"
+  },
+  "oAdded": {
+    "message": "已新增。請重新載入已開啟的頁面。"
+  },
+  "oAddFail": {
+    "message": "無法新增：$1"
+  },
+  "oMagpie": {
+    "message": "請先在這台電腦上啟動 Magpie。程式碼會傳送到 Magpie 為該模型選用的帳號。部分服務商不允許在其他應用程式中使用訂閱帳號，因此請選擇使用 API 金鑰的模型。"
+  },
+  "errEmpty": {
+    "message": "AI 傳回了空白內容。請選擇其他模型。"
+  },
+  "notQuizzed": {
+    "message": "測驗未涵蓋的檔案（$1 個）：$2"
+  },
+  "oHttps": {
+    "message": "請使用 https。只有這台電腦上的伺服器才允許使用 http。"
+  }
+}

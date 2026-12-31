@@ -1,0 +1,236 @@
+{
+  "appDesc": {
+    "message": "PRに関するクイズに正解するまで、承認とマージをブロックします。GitHub、GitLab、Bitbucketに対応。"
+  },
+  "settingsTitle": {
+    "message": "PR Quiz Gateの設定"
+  },
+  "approve": {
+    "message": "承認"
+  },
+  "merge": {
+    "message": "マージ"
+  },
+  "errUpdated": {
+    "message": "拡張機能が更新されました。このページを再読み込みしてください。"
+  },
+  "errNoReply": {
+    "message": "拡張機能から応答がありません。"
+  },
+  "errDiffHttp": {
+    "message": "変更内容を読み込めませんでした（HTTP $1）。ログイン状態、アクセス権、PRのサイズを確認してください。"
+  },
+  "errDiffPage": {
+    "message": "変更内容が空か、別のページが返されました。ログインしているか確認してください。"
+  },
+  "errAi": {
+    "message": "AIサーバーのエラー（HTTP $1）：$2"
+  },
+  "errConsent": {
+    "message": "このリポジトリのコードの送信にまだ同意していません。"
+  },
+  "errExpired": {
+    "message": "このクイズは期限切れです。新しいクイズを作成してください。"
+  },
+  "errTimeout": {
+    "message": "AIが時間内に応答しませんでした。"
+  },
+  "errNetwork": {
+    "message": "サーバーに接続できませんでした。AIサーバーのアドレスとネットワークを確認してください。"
+  },
+  "errNoJson": {
+    "message": "モデルがクイズを返しませんでした。もう一度試すか、別のモデルを選んでください。"
+  },
+  "errFew": {
+    "message": "必要な$2問のうち、使える問題は$1問だけでした。もう一度試すか、別のモデルを選んでください。"
+  },
+  "noteNothing": {
+    "message": "出題できるコードの変更がないため、クイズなしで通過します。"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "retry": {
+    "message": "再試行"
+  },
+  "openSettings": {
+    "message": "設定を開く"
+  },
+  "submit": {
+    "message": "回答する"
+  },
+  "failTitle": {
+    "message": "クイズを続行できませんでした"
+  },
+  "stillBlocked": {
+    "message": "「$1」はまだブロックされています。"
+  },
+  "pressAgain": {
+    "message": "合格しました。ページのボタンが再描画されたため、もう一度「$1」を押してください。"
+  },
+  "seconds": {
+    "message": "$1秒"
+  },
+  "checkingTitle": {
+    "message": "確認中"
+  },
+  "checkingText": {
+    "message": "このPRの最新の変更を確認しています。"
+  },
+  "setupTitle": {
+    "message": "先にAIを選んでください"
+  },
+  "setupText": {
+    "message": "クイズはAIが作成します。設定でプロバイダーとモデルを選んでから、もう一度「$1」を押してください。"
+  },
+  "consentTitle": {
+    "message": "このリポジトリのコードをAIに送信しますか？"
+  },
+  "consentText": {
+    "message": "クイズを作るために、PRのタイトル、説明、変更されたコードを下記のAIサーバーに送信します。会社のコードの場合は、送信が許可されているか先に確認してください。"
+  },
+  "consentWhere": {
+    "message": "サーバー：$1\nモデル：$2\nリポジトリ：$3"
+  },
+  "consentRelay": {
+    "message": "このサーバーは、リクエストを別のAIサービスに転送することがあります。その場合、コードもそこへ送信されます。"
+  },
+  "consentOnce": {
+    "message": "確認はリポジトリごとに1回です。AIサーバーを変更した場合は、もう一度確認します。"
+  },
+  "consentYes": {
+    "message": "同意してクイズを作成"
+  },
+  "makingTitle": {
+    "message": "クイズを作成中"
+  },
+  "makingText": {
+    "message": "AIが変更内容を読んで問題を作成しています。"
+  },
+  "answered": {
+    "message": "$2問中$1問に回答済み"
+  },
+  "partial": {
+    "message": "大きなPRのため、$2ファイル中$1ファイルは先頭部分だけを出題に使いました。"
+  },
+  "solveTitle": {
+    "message": "全問正解すると「$1」できます"
+  },
+  "right": {
+    "message": "正解"
+  },
+  "mine": {
+    "message": "あなたの回答"
+  },
+  "passedTitle": {
+    "message": "合格です"
+  },
+  "carryOn": {
+    "message": "続行：$1"
+  },
+  "scoreTitle": {
+    "message": "$2問中$1問正解"
+  },
+  "failedText": {
+    "message": "全問正解が必要です。解説を読み、コードを見直してから、新しい問題に挑戦してください。"
+  },
+  "readCode": {
+    "message": "コードを見直す"
+  },
+  "newQuiz": {
+    "message": "新しい問題に挑戦"
+  },
+  "oProvider": {
+    "message": "AIプロバイダー"
+  },
+  "oChoose": {
+    "message": "選択してください"
+  },
+  "oCustom": {
+    "message": "その他（OpenAI互換）"
+  },
+  "oUrl": {
+    "message": "サーバーのアドレス"
+  },
+  "oUrlHelp": {
+    "message": "末尾の /chat/completions は不要です。"
+  },
+  "oKey": {
+    "message": "APIキー"
+  },
+  "oKeyHelp": {
+    "message": "このブラウザープロファイルに暗号化せずに保存され、選択したAIサーバーにのみ送信されます。"
+  },
+  "oGetKey": {
+    "message": "キーを取得"
+  },
+  "oOllama": {
+    "message": "この拡張機能が接続できるように OLLAMA_ORIGINS=chrome-extension://* を、変更全体を読めるように OLLAMA_CONTEXT_LENGTH=16384 を設定してOllamaを起動してください。"
+  },
+  "oModel": {
+    "message": "モデル"
+  },
+  "oLoad": {
+    "message": "モデル一覧を読み込む"
+  },
+  "oLoaded": {
+    "message": "$1個のモデルが見つかりました。モデル欄をクリックして選んでください。"
+  },
+  "oCount": {
+    "message": "問題数"
+  },
+  "oLanguage": {
+    "message": "クイズの言語"
+  },
+  "oSave": {
+    "message": "保存してテスト"
+  },
+  "oTesting": {
+    "message": "保存しました。接続をテストしています…"
+  },
+  "oWorks": {
+    "message": "保存しました。AIから応答があり、準備完了です。"
+  },
+  "oFailed": {
+    "message": "保存しましたが、テストに失敗しました。$1"
+  },
+  "oDenied": {
+    "message": "続行するには、このアドレスへのアクセスを許可してください。"
+  },
+  "oSites": {
+    "message": "セルフホストのGitHubまたはGitLab"
+  },
+  "oSitesHelp": {
+    "message": "GitHub EnterpriseまたはGitLabサーバーのアドレスを追加します。Bitbucketはbitbucket.orgのみ対応しています。"
+  },
+  "oSite": {
+    "message": "サイトのアドレス"
+  },
+  "oAdd": {
+    "message": "追加"
+  },
+  "oRemove": {
+    "message": "削除"
+  },
+  "oAdded": {
+    "message": "追加しました。すでに開いているページは再読み込みしてください。"
+  },
+  "oAddFail": {
+    "message": "追加できませんでした：$1"
+  },
+  "oMagpie": {
+    "message": "先にこのコンピューターでMagpieを起動してください。コードは、Magpieがそのモデル用に選んだアカウントに送信されます。サブスクリプションのアカウントを他のアプリで使うことを認めていないプロバイダーもあるため、APIキーを使うモデルを選んでください。"
+  },
+  "errEmpty": {
+    "message": "AIの応答が空でした。別のモデルを選んでください。"
+  },
+  "notQuizzed": {
+    "message": "クイズの対象外（$1件）：$2"
+  },
+  "oHttps": {
+    "message": "httpsを使用してください。httpは、このコンピューター上のサーバーでのみ使えます。"
+  }
+}

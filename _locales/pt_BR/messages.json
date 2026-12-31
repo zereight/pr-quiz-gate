@@ -1,0 +1,236 @@
+{
+  "appDesc": {
+    "message": "Passe em um quiz sobre o PR antes de aprovar ou fazer o merge. GitHub, GitLab e Bitbucket."
+  },
+  "settingsTitle": {
+    "message": "Configurações do PR Quiz Gate"
+  },
+  "approve": {
+    "message": "Aprovar"
+  },
+  "merge": {
+    "message": "Fazer merge"
+  },
+  "errUpdated": {
+    "message": "A extensão foi atualizada. Recarregue esta página."
+  },
+  "errNoReply": {
+    "message": "A extensão não respondeu."
+  },
+  "errDiffHttp": {
+    "message": "Não foi possível carregar as alterações (HTTP $1). Verifique seu login, seu acesso e o tamanho do PR."
+  },
+  "errDiffPage": {
+    "message": "As alterações vieram vazias ou como outra página. Verifique se você está conectado."
+  },
+  "errAi": {
+    "message": "Erro do servidor de IA (HTTP $1): $2"
+  },
+  "errConsent": {
+    "message": "Você ainda não concordou em enviar o código deste repositório."
+  },
+  "errExpired": {
+    "message": "Este quiz expirou. Crie um novo."
+  },
+  "errTimeout": {
+    "message": "A IA não respondeu a tempo."
+  },
+  "errNetwork": {
+    "message": "Não foi possível acessar o servidor. Verifique o endereço do servidor de IA e sua rede."
+  },
+  "errNoJson": {
+    "message": "O modelo não retornou um quiz. Tente novamente ou escolha outro modelo."
+  },
+  "errFew": {
+    "message": "Perguntas válidas: $1 das $2 necessárias. Tente novamente ou escolha outro modelo."
+  },
+  "noteNothing": {
+    "message": "Não há alterações de código sobre as quais fazer perguntas, então a ação é liberada sem quiz."
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "retry": {
+    "message": "Tentar novamente"
+  },
+  "openSettings": {
+    "message": "Abrir configurações"
+  },
+  "submit": {
+    "message": "Enviar"
+  },
+  "failTitle": {
+    "message": "Não foi possível continuar o quiz"
+  },
+  "stillBlocked": {
+    "message": "\"$1\" continua bloqueado."
+  },
+  "pressAgain": {
+    "message": "Você passou. A página recriou o botão, então clique em \"$1\" mais uma vez."
+  },
+  "seconds": {
+    "message": "$1 s"
+  },
+  "checkingTitle": {
+    "message": "Verificando"
+  },
+  "checkingText": {
+    "message": "Verificando as alterações mais recentes deste PR."
+  },
+  "setupTitle": {
+    "message": "Escolha uma IA primeiro"
+  },
+  "setupText": {
+    "message": "Uma IA escreve o quiz. Escolha um provedor e um modelo nas configurações e clique em \"$1\" de novo."
+  },
+  "consentTitle": {
+    "message": "Enviar o código deste repositório para a IA?"
+  },
+  "consentText": {
+    "message": "Para criar o quiz, o título, a descrição e o código alterado do PR são enviados ao servidor de IA abaixo. Se for código da empresa, confirme antes se isso é permitido."
+  },
+  "consentWhere": {
+    "message": "Servidor: $1\nModelo: $2\nRepositório: $3"
+  },
+  "consentRelay": {
+    "message": "Este servidor pode repassar as solicitações a outro serviço de IA. Nesse caso, o código também vai para lá."
+  },
+  "consentOnce": {
+    "message": "A pergunta é feita uma vez por repositório, e de novo se você mudar o servidor de IA."
+  },
+  "consentYes": {
+    "message": "Concordar e criar o quiz"
+  },
+  "makingTitle": {
+    "message": "Criando o quiz"
+  },
+  "makingText": {
+    "message": "A IA está lendo as alterações e escrevendo as perguntas."
+  },
+  "answered": {
+    "message": "$1 de $2 respondidas"
+  },
+  "partial": {
+    "message": "PR grande: em $1 de $2 arquivos, só a primeira parte foi usada nas perguntas."
+  },
+  "solveTitle": {
+    "message": "Acerte todas para liberar \"$1\""
+  },
+  "right": {
+    "message": "Correta"
+  },
+  "mine": {
+    "message": "Sua resposta"
+  },
+  "passedTitle": {
+    "message": "Você passou"
+  },
+  "carryOn": {
+    "message": "Continuar: $1"
+  },
+  "scoreTitle": {
+    "message": "$1 de $2 corretas"
+  },
+  "failedText": {
+    "message": "Todas as respostas precisam estar certas. Leia as explicações, revise o código e tente novas perguntas."
+  },
+  "readCode": {
+    "message": "Rever o código"
+  },
+  "newQuiz": {
+    "message": "Tentar novas perguntas"
+  },
+  "oProvider": {
+    "message": "Provedor de IA"
+  },
+  "oChoose": {
+    "message": "Escolha um"
+  },
+  "oCustom": {
+    "message": "Outro (compatível com OpenAI)"
+  },
+  "oUrl": {
+    "message": "Endereço do servidor"
+  },
+  "oUrlHelp": {
+    "message": "Sem /chat/completions no final."
+  },
+  "oKey": {
+    "message": "Chave de API"
+  },
+  "oKeyHelp": {
+    "message": "Fica salva sem criptografia neste perfil do navegador e só é enviada ao servidor de IA escolhido."
+  },
+  "oGetKey": {
+    "message": "Obter uma chave"
+  },
+  "oOllama": {
+    "message": "Inicie o Ollama com OLLAMA_ORIGINS=chrome-extension://* para que esta extensão possa se conectar e com OLLAMA_CONTEXT_LENGTH=16384 para que ele leia todas as alterações."
+  },
+  "oModel": {
+    "message": "Modelo"
+  },
+  "oLoad": {
+    "message": "Carregar lista de modelos"
+  },
+  "oLoaded": {
+    "message": "Modelos encontrados: $1. Clique no campo do modelo para escolher."
+  },
+  "oCount": {
+    "message": "Número de perguntas"
+  },
+  "oLanguage": {
+    "message": "Idioma do quiz"
+  },
+  "oSave": {
+    "message": "Salvar e testar"
+  },
+  "oTesting": {
+    "message": "Salvo. Testando a conexão…"
+  },
+  "oWorks": {
+    "message": "Salvo. A IA respondeu: tudo pronto."
+  },
+  "oFailed": {
+    "message": "Salvo, mas o teste falhou. $1"
+  },
+  "oDenied": {
+    "message": "Permita o acesso a este endereço para continuar."
+  },
+  "oSites": {
+    "message": "GitHub ou GitLab auto-hospedado"
+  },
+  "oSitesHelp": {
+    "message": "Adicione o endereço do seu servidor GitHub Enterprise ou GitLab. No Bitbucket, só bitbucket.org funciona."
+  },
+  "oSite": {
+    "message": "Endereço do site"
+  },
+  "oAdd": {
+    "message": "Adicionar"
+  },
+  "oRemove": {
+    "message": "Remover"
+  },
+  "oAdded": {
+    "message": "Adicionado. Recarregue as páginas que já estão abertas."
+  },
+  "oAddFail": {
+    "message": "Não foi possível adicionar: $1"
+  },
+  "oMagpie": {
+    "message": "Primeiro, inicie o Magpie neste computador. O código vai para a conta que o Magpie escolher para o modelo. Alguns provedores não permitem usar contas de assinatura em outros apps, então escolha um modelo que use uma chave de API."
+  },
+  "errEmpty": {
+    "message": "A IA retornou uma resposta vazia. Escolha outro modelo."
+  },
+  "notQuizzed": {
+    "message": "Arquivos fora do quiz ($1): $2"
+  },
+  "oHttps": {
+    "message": "Use https. O http só é permitido para um servidor neste computador."
+  }
+}

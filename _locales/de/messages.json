@@ -1,0 +1,236 @@
+{
+  "appDesc": {
+    "message": "Erst das Quiz zum PR bestehen, dann genehmigen oder mergen. Für GitHub, GitLab und Bitbucket."
+  },
+  "settingsTitle": {
+    "message": "PR Quiz Gate – Einstellungen"
+  },
+  "approve": {
+    "message": "Genehmigen"
+  },
+  "merge": {
+    "message": "Mergen"
+  },
+  "errUpdated": {
+    "message": "Die Erweiterung wurde aktualisiert. Lade diese Seite neu."
+  },
+  "errNoReply": {
+    "message": "Die Erweiterung hat nicht geantwortet."
+  },
+  "errDiffHttp": {
+    "message": "Die Änderungen konnten nicht geladen werden (HTTP $1). Prüfe Anmeldung, Zugriffsrechte und Größe des PR."
+  },
+  "errDiffPage": {
+    "message": "Statt der Änderungen kam nichts oder eine andere Seite zurück. Prüfe, ob du angemeldet bist."
+  },
+  "errAi": {
+    "message": "Fehler des KI-Servers (HTTP $1): $2"
+  },
+  "errConsent": {
+    "message": "Du hast dem Senden des Codes aus diesem Repository noch nicht zugestimmt."
+  },
+  "errExpired": {
+    "message": "Dieses Quiz ist abgelaufen. Erstelle ein neues."
+  },
+  "errTimeout": {
+    "message": "Die KI hat nicht rechtzeitig geantwortet."
+  },
+  "errNetwork": {
+    "message": "Der Server ist nicht erreichbar. Prüfe die Adresse des KI-Servers und dein Netzwerk."
+  },
+  "errNoJson": {
+    "message": "Das Modell hat kein Quiz geliefert. Versuche es erneut oder wähle ein anderes Modell."
+  },
+  "errFew": {
+    "message": "Brauchbare Fragen: $1 von $2 benötigten. Versuche es erneut oder wähle ein anderes Modell."
+  },
+  "noteNothing": {
+    "message": "Es gibt keine Codeänderungen für Fragen, daher geht es ohne Quiz weiter."
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "retry": {
+    "message": "Erneut versuchen"
+  },
+  "openSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "submit": {
+    "message": "Absenden"
+  },
+  "failTitle": {
+    "message": "Das Quiz konnte nicht fortgesetzt werden"
+  },
+  "stillBlocked": {
+    "message": "„$1“ ist weiterhin gesperrt."
+  },
+  "pressAgain": {
+    "message": "Bestanden. Die Seite hat die Schaltfläche neu aufgebaut, klicke also noch einmal auf „$1“."
+  },
+  "seconds": {
+    "message": "$1 s"
+  },
+  "checkingTitle": {
+    "message": "Wird geprüft"
+  },
+  "checkingText": {
+    "message": "Die neuesten Änderungen in diesem PR werden geprüft."
+  },
+  "setupTitle": {
+    "message": "Wähle zuerst eine KI"
+  },
+  "setupText": {
+    "message": "Eine KI schreibt das Quiz. Wähle in den Einstellungen Anbieter und Modell und klicke dann erneut auf „$1“."
+  },
+  "consentTitle": {
+    "message": "Code aus diesem Repository an die KI senden?"
+  },
+  "consentText": {
+    "message": "Für das Quiz werden Titel, Beschreibung und geänderter Code des PR an den unten genannten KI-Server gesendet. Prüfe bei Firmencode zuerst, ob das erlaubt ist."
+  },
+  "consentWhere": {
+    "message": "Server: $1\nModell: $2\nRepository: $3"
+  },
+  "consentRelay": {
+    "message": "Dieser Server kann Anfragen an einen anderen KI-Dienst weiterleiten. Dann geht auch der Code dorthin."
+  },
+  "consentOnce": {
+    "message": "Du wirst einmal pro Repository gefragt und erneut, wenn du den KI-Server wechselst."
+  },
+  "consentYes": {
+    "message": "Zustimmen und Quiz erstellen"
+  },
+  "makingTitle": {
+    "message": "Quiz wird erstellt"
+  },
+  "makingText": {
+    "message": "Die KI liest die Änderungen und schreibt Fragen."
+  },
+  "answered": {
+    "message": "$1 von $2 beantwortet"
+  },
+  "partial": {
+    "message": "Großer PR: Bei $1 von $2 Dateien wurde nur der erste Teil für Fragen verwendet."
+  },
+  "solveTitle": {
+    "message": "Alle Fragen richtig beantworten, um „$1“ freizugeben"
+  },
+  "right": {
+    "message": "Richtig"
+  },
+  "mine": {
+    "message": "Deine Antwort"
+  },
+  "passedTitle": {
+    "message": "Bestanden"
+  },
+  "carryOn": {
+    "message": "Weiter: $1"
+  },
+  "scoreTitle": {
+    "message": "$1 von $2 richtig"
+  },
+  "failedText": {
+    "message": "Alle Antworten müssen richtig sein. Lies die Erklärungen, sieh dir den Code noch einmal an und versuche es dann mit neuen Fragen."
+  },
+  "readCode": {
+    "message": "Code noch einmal ansehen"
+  },
+  "newQuiz": {
+    "message": "Mit neuen Fragen versuchen"
+  },
+  "oProvider": {
+    "message": "KI-Anbieter"
+  },
+  "oChoose": {
+    "message": "Bitte wählen"
+  },
+  "oCustom": {
+    "message": "Andere (OpenAI-kompatibel)"
+  },
+  "oUrl": {
+    "message": "Serveradresse"
+  },
+  "oUrlHelp": {
+    "message": "Ohne /chat/completions am Ende."
+  },
+  "oKey": {
+    "message": "API-Schlüssel"
+  },
+  "oKeyHelp": {
+    "message": "Wird unverschlüsselt in diesem Browserprofil gespeichert und nur an den gewählten KI-Server gesendet."
+  },
+  "oGetKey": {
+    "message": "Schlüssel erstellen"
+  },
+  "oOllama": {
+    "message": "Starte Ollama mit OLLAMA_ORIGINS=chrome-extension://*, damit sich diese Erweiterung verbinden kann, und mit OLLAMA_CONTEXT_LENGTH=16384, damit die gesamte Änderung gelesen wird."
+  },
+  "oModel": {
+    "message": "Modell"
+  },
+  "oLoad": {
+    "message": "Modellliste laden"
+  },
+  "oLoaded": {
+    "message": "Gefundene Modelle: $1. Klicke zum Auswählen in das Modellfeld."
+  },
+  "oCount": {
+    "message": "Anzahl der Fragen"
+  },
+  "oLanguage": {
+    "message": "Sprache des Quiz"
+  },
+  "oSave": {
+    "message": "Speichern und testen"
+  },
+  "oTesting": {
+    "message": "Gespeichert. Verbindung wird getestet…"
+  },
+  "oWorks": {
+    "message": "Gespeichert. Die KI hat geantwortet, es kann losgehen."
+  },
+  "oFailed": {
+    "message": "Gespeichert, aber der Test ist fehlgeschlagen. $1"
+  },
+  "oDenied": {
+    "message": "Erlaube den Zugriff auf diese Adresse, um fortzufahren."
+  },
+  "oSites": {
+    "message": "Selbst gehostetes GitHub oder GitLab"
+  },
+  "oSitesHelp": {
+    "message": "Füge die Adresse deines GitHub-Enterprise- oder GitLab-Servers hinzu. Bei Bitbucket funktioniert nur bitbucket.org."
+  },
+  "oSite": {
+    "message": "Adresse der Website"
+  },
+  "oAdd": {
+    "message": "Hinzufügen"
+  },
+  "oRemove": {
+    "message": "Entfernen"
+  },
+  "oAdded": {
+    "message": "Hinzugefügt. Lade bereits geöffnete Seiten neu."
+  },
+  "oAddFail": {
+    "message": "Hinzufügen fehlgeschlagen: $1"
+  },
+  "oMagpie": {
+    "message": "Starte zuerst Magpie auf diesem Computer. Der Code geht an das Konto, das Magpie für das Modell auswählt. Manche Anbieter erlauben Abo-Konten nicht in anderen Apps, wähle daher ein Modell mit API-Schlüssel."
+  },
+  "errEmpty": {
+    "message": "Die KI hat eine leere Antwort geliefert. Wähle ein anderes Modell."
+  },
+  "notQuizzed": {
+    "message": "Nicht im Quiz enthalten ($1): $2"
+  },
+  "oHttps": {
+    "message": "Verwende https. Einfaches http ist nur für einen Server auf diesem Computer erlaubt."
+  }
+}

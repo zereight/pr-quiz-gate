@@ -23,7 +23,12 @@ GitHub, GitLab, Bitbucket Cloud를 지원합니다.
 OLLAMA_ORIGINS='chrome-extension://*' OLLAMA_CONTEXT_LENGTH=16384 ollama serve
 ```
 
-화면은 크롬 언어를 따라 영어나 한국어로 나옵니다. 문제 언어는 설정에서 바꿉니다.
+## 지원 언어
+
+화면은 크롬 언어를 따릅니다. English, 한국어, 日本語, 简体中文, 繁體中文, Español, Português (Brasil), Français, Deutsch를 지원하고, 그 밖의 언어에서는 영어로 나옵니다.
+문제도 처음에는 크롬 언어로 나옵니다. 설정에서 다른 언어를 직접 적어 바꿀 수 있습니다.
+
+언어를 추가하려면 `_locales/en/messages.json`을 `_locales/<언어 코드>/`에 복사해 번역합니다. 빠진 문구가 있으면 `npm test`가 알려줍니다.
 
 ## 동작
 

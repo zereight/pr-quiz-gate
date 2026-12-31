@@ -23,7 +23,12 @@ To keep code on your machine, use a local model in Ollama. It must allow browser
 OLLAMA_ORIGINS='chrome-extension://*' OLLAMA_CONTEXT_LENGTH=16384 ollama serve
 ```
 
-The interface follows Chrome's language (English or Korean). You can set the quiz language to any language in settings.
+## Languages
+
+The interface follows Chrome's language: English, 한국어, 日本語, 简体中文, 繁體中文, Español, Português (Brasil), Français and Deutsch. Other languages fall back to English.
+Quiz questions start in Chrome's language too. You can type any other language in settings.
+
+To add a language, copy `_locales/en/messages.json` to `_locales/<code>/` and translate it. `npm test` checks that nothing is missing.
 
 ## How it works
 
