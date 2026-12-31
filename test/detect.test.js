@@ -23,6 +23,12 @@ test('GitHub 새 리뷰 창: 승인일 때만 클릭과 단축키를 막는다',
   assert.equal(click('github', '<button id="b"><span>Submit review</span><span>Review</span></button>'), null, '창을 여는 버튼');
 });
 
+test('제출 버튼이 선택지와 다른 묶음에 있어도 코멘트는 막지 않는다', () => {
+  const split = (v) => review(v).replace('<button', '<form><button').replace('</button>', '</button></form>');
+  assert.equal(click('github', split('comment')), null);
+  assert.equal(click('github', split('approve')), 'approve');
+});
+
 test('GitHub 머지 버튼', () => {
   const yes = ['Merge pull request', 'Squash and merge', 'Rebase and merge', 'Confirm merge', 'Confirm squash and merge', 'Merge stack', 'Squash and merge stack', 'Enqueue stack', 'Enqueue pull request',
     'Confirm enqueue stack', 'Queue and force solo merge', 'Bypass rules and merge', 'Bypass rules and merge (squash)', 'Confirm bypass rules and merge', 'Enable auto-merge', 'Enable auto-merge (squash)', 'Confirm auto-merge', 'Merge when ready', 'Add to merge queue'];

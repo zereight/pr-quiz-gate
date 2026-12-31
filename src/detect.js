@@ -44,8 +44,10 @@
 
   // 리뷰 제출 창에서 "승인"이 골라졌는지 본다. 선택지를 못 찾으면 승인으로 보고 막는다.
   function approveChosen(button) {
-    const scope = button.closest(SCOPE) || button.ownerDocument;
-    const checked = [...scope.querySelectorAll('input[type=radio]')].filter((r) => r.checked);
+    // 버튼과 선택지가 서로 다른 묶음에 있을 수 있어, 선택지가 나올 때까지 바깥으로 넓혀 찾는다.
+    let scope = button.parentElement;
+    while (scope && !scope.querySelector('input[type=radio]')) scope = scope.parentElement;
+    const checked = [...(scope?.querySelectorAll('input[type=radio]') || [])].filter((r) => r.checked);
     if (!checked.length) return true;
     return checked.some((r) => /^approved?$/i.test(r.value) || /^approve\b/i.test(squash(r.labels?.[0]?.textContent)));
   }
