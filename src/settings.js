@@ -5,6 +5,7 @@ export const PROVIDERS = {
   gemini: { name: 'Google Gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', keyUrl: 'https://aistudio.google.com/apikey' },
   openrouter: { name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', keyUrl: 'https://openrouter.ai/keys' },
   ollama: { name: 'Ollama', baseUrl: 'http://localhost:11434/v1' },
+  magpie: { name: 'Magpie', baseUrl: 'http://127.0.0.1:3425/v1' },
   custom: { baseUrl: '' },
 };
 

@@ -14,7 +14,7 @@ Works on GitHub, GitLab and Bitbucket Cloud.
 
 ## Choose an AI
 
-There is no default. Pick OpenAI, Anthropic, Google Gemini, OpenRouter or Ollama, or enter any OpenAI-compatible server.
+There is no default. Pick OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama or [Magpie](https://usemagpie.ai), or enter any OpenAI-compatible server.
 Usage is billed to the account behind your API key. The key is stored unencrypted in your browser profile.
 
 To keep code on your machine, use a local model in Ollama. It must allow browser extensions:

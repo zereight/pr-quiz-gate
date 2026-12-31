@@ -14,7 +14,7 @@ GitHub, GitLab, Bitbucket Cloud를 지원합니다.
 
 ## AI 고르기
 
-기본값은 없습니다. OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama 중에서 고르거나 OpenAI 호환 서버 주소를 직접 넣습니다.
+기본값은 없습니다. OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, [Magpie](https://usemagpie.ai) 중에서 고르거나 OpenAI 호환 서버 주소를 직접 넣습니다.
 사용료는 넣은 API 키의 계정에 청구됩니다. API 키는 브라우저 프로필에 암호화 없이 저장됩니다.
 
 코드를 밖으로 보내지 않으려면 이 컴퓨터의 Ollama에서 로컬 모델을 쓰세요. 확장 프로그램의 접속을 허용해서 실행해야 합니다.

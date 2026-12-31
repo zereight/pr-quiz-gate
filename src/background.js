@@ -46,7 +46,7 @@ async function status(pr) {
     stale: Boolean(pass && pass.hash !== hash),
     consented: await read(local, 'consent:' + pr.repoKey, null) === baseUrl,
     configured: Boolean(baseUrl && model),
-    relay: provider === 'custom',
+    relay: ['custom', 'magpie'].includes(provider),
     baseUrl, model,
   };
 }

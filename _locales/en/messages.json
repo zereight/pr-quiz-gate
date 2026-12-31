@@ -96,7 +96,7 @@
     "message": "Server: $1\nModel: $2\nRepository: $3"
   },
   "consentRelay": {
-    "message": "You entered this server yourself. If it passes requests on to another AI service, the code goes there too."
+    "message": "This server can pass requests on to another AI service. If it does, the code goes there too."
   },
   "consentOnce": {
     "message": "You are asked once per repository, and again if you change the AI server."
@@ -220,5 +220,8 @@
   },
   "oAddFail": {
     "message": "Could not add it: $1"
+  },
+  "oMagpie": {
+    "message": "Start Magpie on this computer first. Code goes to the account Magpie picks for the model. Some providers do not allow subscription accounts in other apps, so choose a model that uses an API key."
   }
 }

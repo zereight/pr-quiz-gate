@@ -13,8 +13,9 @@ f.provider.append(new Option(t('oChoose'), ''), ...Object.entries(PROVIDERS).map
 function showProvider() {
   const id = f.provider.value;
   $('urlRow').hidden = id !== 'custom';
-  $('keyRow').hidden = !id || id === 'ollama';
+  $('keyRow').hidden = ['', 'ollama', 'magpie'].includes(id);
   $('ollama').hidden = id !== 'ollama';
+  $('magpie').hidden = id !== 'magpie';
   $('keyLink').hidden = !PROVIDERS[id]?.keyUrl;
   $('keyLink').href = PROVIDERS[id]?.keyUrl || '';
   f.apiKey.required = Boolean(PROVIDERS[id]?.keyUrl);
