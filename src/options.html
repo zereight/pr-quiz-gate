@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PR Quiz Gate</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d9d9e0, #43484e); --sub: light-dark(#60646c, #b0b4ba); --main: light-dark(#0b62d6, #70b8ff); }
+  body { font: 15px/1.6 system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 40px; }
+  label { display: block; margin-top: 18px; font-weight: 600; }
+  input, select { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; margin-top: 4px; border: 1px solid var(--line); border-radius: 8px; }
+  small, li, p { color: var(--sub); font-weight: 400; } small { display: block; } a { color: var(--main); }
+  button { font: inherit; font-weight: 600; padding: 8px 16px; margin-top: 18px; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; }
+  button.main { background: var(--main); color: light-dark(#fff, #111113); border-color: var(--main); }
+  #load { margin-top: 8px; padding: 4px 12px; font-size: 14px; }
+  li button { margin: 0 0 0 10px; padding: 2px 10px; }
+  [role=status] { display: block; margin-top: 8px; overflow-wrap: anywhere; }
+  [hidden] { display: none; }
+</style>
+<h1 data-t="settingsTitle"></h1>
+<form id="form">
+  <label><span data-t="oProvider"></span><select name="provider" required></select></label>
+  <p id="ollama" data-t="oOllama" hidden></p>
+  <label id="urlRow"><span data-t="oUrl"></span><input name="baseUrl" type="url" required><small data-t="oUrlHelp"></small></label>
+  <label id="keyRow"><span data-t="oKey"></span><input name="apiKey" type="password" autocomplete="off"><small><span data-t="oKeyHelp"></span> <a id="keyLink" target="_blank" rel="noreferrer" data-t="oGetKey"></a></small></label>
+  <label><span data-t="oModel"></span><input name="model" list="models" autocomplete="off" required></label>
+  <datalist id="models"></datalist>
+  <button type="button" id="load" data-t="oLoad"></button> <span id="loadMsg" role="status"></span>
+  <label><span data-t="oCount"></span><input name="count" type="number" min="1" max="10" required></label>
+  <label><span data-t="oLanguage"></span><input name="language" required></label>
+  <button class="main" data-t="oSave"></button> <span id="saved" role="status"></span>
+</form>
+<h2 data-t="oSites"></h2>
+<p data-t="oSitesHelp"></p>
+<form id="site"><label><span data-t="oSite"></span><input name="url" type="url" placeholder="https://gitlab.example.com" required></label><button data-t="oAdd"></button> <span id="siteMsg" role="status"></span></form>
+<ul id="sites"></ul>
+<script type="module" src="options.js"></script>
+</html>

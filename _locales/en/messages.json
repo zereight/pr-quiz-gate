@@ -1,0 +1,224 @@
+{
+  "appDesc": {
+    "message": "Pass a quiz about the PR before you can approve or merge it. GitHub, GitLab and Bitbucket."
+  },
+  "settingsTitle": {
+    "message": "PR Quiz Gate settings"
+  },
+  "approve": {
+    "message": "Approve"
+  },
+  "merge": {
+    "message": "Merge"
+  },
+  "errUpdated": {
+    "message": "The extension was updated. Reload this page."
+  },
+  "errNoReply": {
+    "message": "The extension did not respond."
+  },
+  "errDiffHttp": {
+    "message": "Could not load the changes (HTTP $1). Check your sign-in, your access and the PR size."
+  },
+  "errDiffPage": {
+    "message": "The changes came back empty or as another page. Check that you are signed in."
+  },
+  "errAi": {
+    "message": "AI server error (HTTP $1): $2"
+  },
+  "errConsent": {
+    "message": "You have not agreed to send this repository's code yet."
+  },
+  "errExpired": {
+    "message": "This quiz expired. Make a new one."
+  },
+  "errTimeout": {
+    "message": "The AI did not answer within 3 minutes."
+  },
+  "errNetwork": {
+    "message": "Could not reach the server. Check the AI server address and your network."
+  },
+  "errNoJson": {
+    "message": "The model did not return a quiz. Try again or choose another model."
+  },
+  "errFew": {
+    "message": "Only $1 of the $2 questions needed were usable. Try again or choose another model."
+  },
+  "noteNothing": {
+    "message": "No code changes to ask about, so this passes without a quiz."
+  },
+  "close": {
+    "message": "Close"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "retry": {
+    "message": "Try again"
+  },
+  "openSettings": {
+    "message": "Open settings"
+  },
+  "submit": {
+    "message": "Submit"
+  },
+  "failTitle": {
+    "message": "The quiz could not continue"
+  },
+  "stillBlocked": {
+    "message": "$1 is still blocked."
+  },
+  "pressAgain": {
+    "message": "Passed. The page redrew the button, so press $1 once more."
+  },
+  "seconds": {
+    "message": "$1s"
+  },
+  "checkingTitle": {
+    "message": "Checking"
+  },
+  "checkingText": {
+    "message": "Looking at the latest changes in this PR."
+  },
+  "setupTitle": {
+    "message": "Choose an AI first"
+  },
+  "setupText": {
+    "message": "An AI writes the quiz. Choose a provider and a model in settings, then press $1 again."
+  },
+  "consentTitle": {
+    "message": "Send this repository's code to the AI?"
+  },
+  "consentText": {
+    "message": "To make the quiz, the PR title, description and changed code are sent to the AI server below. For company code, check that this is allowed first."
+  },
+  "consentWhere": {
+    "message": "Server: $1\nModel: $2\nRepository: $3"
+  },
+  "consentRelay": {
+    "message": "You entered this server yourself. If it passes requests on to another AI service, the code goes there too."
+  },
+  "consentOnce": {
+    "message": "You are asked once per repository, and again if you change the AI server."
+  },
+  "consentYes": {
+    "message": "Agree and make the quiz"
+  },
+  "makingTitle": {
+    "message": "Making the quiz"
+  },
+  "makingText": {
+    "message": "The AI is reading the changes and writing questions."
+  },
+  "answered": {
+    "message": "$1 of $2 answered"
+  },
+  "partial": {
+    "message": "Large PR: for $1 of $2 files, only the first part was used for questions."
+  },
+  "solveTitle": {
+    "message": "Get every answer right to unlock $1"
+  },
+  "right": {
+    "message": "Correct"
+  },
+  "mine": {
+    "message": "Your answer"
+  },
+  "passedTitle": {
+    "message": "You passed"
+  },
+  "carryOn": {
+    "message": "Continue: $1"
+  },
+  "scoreTitle": {
+    "message": "$1 of $2 correct"
+  },
+  "failedText": {
+    "message": "Every answer must be right. Read the explanations, look at the code again, then try new questions."
+  },
+  "readCode": {
+    "message": "Look at the code again"
+  },
+  "newQuiz": {
+    "message": "Try new questions"
+  },
+  "oProvider": {
+    "message": "AI provider"
+  },
+  "oChoose": {
+    "message": "Choose one"
+  },
+  "oCustom": {
+    "message": "Other (OpenAI-compatible)"
+  },
+  "oUrl": {
+    "message": "Server address"
+  },
+  "oUrlHelp": {
+    "message": "Without /chat/completions at the end."
+  },
+  "oKey": {
+    "message": "API key"
+  },
+  "oKeyHelp": {
+    "message": "Stored unencrypted in this browser profile and sent only to the chosen AI server."
+  },
+  "oGetKey": {
+    "message": "Get a key"
+  },
+  "oOllama": {
+    "message": "Ollama must allow browser extensions. Start it with OLLAMA_ORIGINS=chrome-extension://*"
+  },
+  "oModel": {
+    "message": "Model"
+  },
+  "oLoad": {
+    "message": "Load model list"
+  },
+  "oLoaded": {
+    "message": "$1 models found. Click the model box to choose."
+  },
+  "oCount": {
+    "message": "Number of questions"
+  },
+  "oLanguage": {
+    "message": "Quiz language"
+  },
+  "oSave": {
+    "message": "Save and test"
+  },
+  "oTesting": {
+    "message": "Saved. Testing the connection…"
+  },
+  "oWorks": {
+    "message": "Saved. The AI answered, so you are ready to go."
+  },
+  "oFailed": {
+    "message": "Saved, but the test failed. $1"
+  },
+  "oDenied": {
+    "message": "Allow access to this address to continue."
+  },
+  "oSites": {
+    "message": "Self-hosted GitHub or GitLab"
+  },
+  "oSitesHelp": {
+    "message": "Add the address of your GitHub Enterprise or GitLab server. For Bitbucket, only bitbucket.org works."
+  },
+  "oSite": {
+    "message": "Site address"
+  },
+  "oAdd": {
+    "message": "Add"
+  },
+  "oRemove": {
+    "message": "Remove"
+  },
+  "oAdded": {
+    "message": "Added. Reload pages that are already open."
+  },
+  "oAddFail": {
+    "message": "Could not add it: $1"
+  }
+}
