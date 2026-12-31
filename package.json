@@ -5,5 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
   }
 }

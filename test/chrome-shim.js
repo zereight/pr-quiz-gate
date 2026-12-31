@@ -8,10 +8,14 @@ const area = () => {
 const messages = JSON.parse(readFileSync(new URL('../_locales/' + (process.env.PRQ_LANG || 'en') + '/messages.json', import.meta.url)));
 globalThis.location = { origin: 'chrome-extension://test' };
 let listener;
+let installed;
+export const install = (reason) => installed({ reason });
 globalThis.chrome = {
   storage: { local: area(), session: area() },
   i18n: { getUILanguage: () => process.env.PRQ_LANG || 'en', getMessage: (k, a = []) => messages[k].message.replace(/\$(\d)/g, (_, n) => a[n - 1]) },
-  runtime: { onInstalled: { addListener() {} }, onMessage: { addListener: (f) => { listener = f; } }, openOptionsPage: async () => {}, getPlatformInfo() {} },
+  runtime: { onInstalled: { addListener: (f) => { installed = f; } }, onMessage: { addListener: (f) => { listener = f; } }, openOptionsPage: async () => {}, getPlatformInfo() {} },
+  scripting: { scripts: [], getRegisteredContentScripts: async () => chrome.scripting.scripts, registerContentScripts: async (s) => { chrome.scripting.scripts.push(...s); }, unregisterContentScripts: async ({ ids }) => { chrome.scripting.scripts = chrome.scripting.scripts.filter((s) => !ids.includes(s.id)); } },
+  permissions: { remove: async () => true },
   action: { onClicked: { addListener() {} } },
 };
-export const send = (message, origin = location.origin) => new Promise((resolve) => { listener(message, { origin }, resolve) || resolve(undefined); });
+export const send = (message, origin = message.pr?.origin || location.origin) => new Promise((resolve) => { listener(message, { origin }, resolve) || resolve(undefined); });

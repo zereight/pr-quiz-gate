@@ -25,6 +25,7 @@ jobs:
             echo "::error::Tag $TAG does not match manifest version $version"
             exit 1
           fi
+      - run: npm ci
       - run: npm test
       - run: zip -qr pr-quiz-gate.zip manifest.json _locales icons src
       - name: Attach the zip to the release

@@ -3,7 +3,7 @@
   "name": "PR Quiz Gate",
   "version": "0.2.0",
   "description": "__MSG_appDesc__",
-  "minimum_chrome_version": "123",
+  "minimum_chrome_version": "126",
   "permissions": [
     "storage",
     "scripting"

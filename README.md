@@ -17,10 +17,10 @@ Works on GitHub, GitLab and Bitbucket Cloud.
 There is no default. Pick OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama or [Magpie](https://usemagpie.ai), or enter any OpenAI-compatible server.
 Usage is billed to the account behind your API key. The key is stored unencrypted in your browser profile.
 
-To keep code on your machine, use a local model in Ollama. It must allow browser extensions:
+To keep code on your machine, use a local model in Ollama. It must allow browser extensions and have room for the whole diff:
 
 ```sh
-OLLAMA_ORIGINS='chrome-extension://*' ollama serve
+OLLAMA_ORIGINS='chrome-extension://*' OLLAMA_CONTEXT_LENGTH=16384 ollama serve
 ```
 
 The interface follows Chrome's language (English or Korean). You can set the quiz language to any language in settings.
@@ -31,18 +31,19 @@ The interface follows Chrome's language (English or Korean). You can set the qui
 - One wrong answer means reading the explanations and trying new questions.
 - A pass is tied to the diff. New commits need a new quiz.
 - Each question quotes a line of code, and is dropped if that line is not in the diff. The AI can still mark the wrong answer as correct.
-- PRs with only lock files, generated files, images or renames pass without a quiz.
+- Lock files, source maps, snapshots, SVGs and binary files are not quizzed. The quiz lists them, and a PR with nothing else passes with a notice.
 - If the AI or network fails, the buttons stay blocked. In an emergency, turn the extension off.
 
-Add GitHub Enterprise or self-hosted GitLab addresses in settings. Chrome clears this list when the extension updates, so add them again.
+Add GitHub Enterprise or self-hosted GitLab addresses in settings.
 
 ## Where your code goes
 
 The PR title, description and diff go to the AI server you chose. You are asked once per repository.
-Common token formats and private keys are masked, but not every secret can be caught.
+Common token formats and private keys are masked, but not every secret can be caught. See the [privacy policy](PRIVACY.md).
 
 ## Limits
 
+A PR author can write text in the diff that tries to steer the AI toward easy questions. The prompt tells it to ignore such text, but that is not a guarantee.
 On Bitbucket, buttons are recognized only when the site is in English or Korean.
 Only browsers with this extension are blocked. Other browsers, mobile apps, the command line and the API can still approve and merge.
 To enforce this for a team, you need a required check on the server.
@@ -50,6 +51,7 @@ To enforce this for a team, you need a required check on the server.
 ## Develop
 
 ```sh
+npm ci
 npm test                      # core logic tests
 node test/preview-server.js   # fake PR pages, no sign-in needed
 ```

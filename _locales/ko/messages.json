@@ -33,7 +33,7 @@
     "message": "퀴즈가 만료됐습니다. 새로 만들어 주세요."
   },
   "errTimeout": {
-    "message": "AI가 3분 안에 답하지 않았습니다."
+    "message": "AI가 제한 시간 안에 답하지 않았습니다."
   },
   "errNetwork": {
     "message": "서버에 연결하지 못했습니다. AI 서버 주소와 네트워크를 확인하세요."
@@ -168,7 +168,7 @@
     "message": "키 발급받기"
   },
   "oOllama": {
-    "message": "Ollama가 확장 프로그램의 접속을 허용해야 합니다. OLLAMA_ORIGINS=chrome-extension://* 설정으로 실행하세요."
+    "message": "확장 프로그램이 접속하고 변경 내용을 끝까지 읽으려면 OLLAMA_ORIGINS=chrome-extension://* 와 OLLAMA_CONTEXT_LENGTH=16384 설정으로 Ollama를 실행하세요."
   },
   "oModel": {
     "message": "모델"
@@ -223,5 +223,14 @@
   },
   "oMagpie": {
     "message": "먼저 이 컴퓨터에서 Magpie를 켜세요. 코드는 Magpie가 그 모델에 연결한 계정으로 갑니다. 구독 계정을 다른 앱에서 쓰지 못하게 하는 업체가 있으니 API 키로 연결한 모델을 고르세요."
+  },
+  "errEmpty": {
+    "message": "AI가 빈 답을 보냈습니다. 다른 모델을 고르세요."
+  },
+  "notQuizzed": {
+    "message": "퀴즈에 넣지 않은 파일 $1개: $2"
+  },
+  "oHttps": {
+    "message": "https 주소를 넣으세요. http는 이 컴퓨터에서 도는 서버만 됩니다."
   }
 }

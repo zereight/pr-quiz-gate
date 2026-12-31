@@ -10,9 +10,9 @@ const REAL = [[/\/pull\//, 'https://github.com'], [/merge_requests/, 'https://gi
 const LANG = process.env.PRQ_LANG || 'en';
 const MESSAGES = await readFile(new URL('../_locales/' + LANG + '/messages.json', import.meta.url), 'utf8');
 // 설정 화면까지 같은 가짜 chrome으로 돌린다. 저장은 이 서버의 메모리에만 된다.
-const SHIM = 'const rpc=(m)=>fetch("/rpc",{method:"POST",body:JSON.stringify(m)}).then(r=>r.json());const MSG=' + MESSAGES.replace(/\n/g, '') + ';window.chrome={i18n:{getUILanguage:()=>"' + LANG + '",getMessage:(k,a=[])=>MSG[k].message.replace(/[$]([0-9])/g,(_,n)=>a[n-1])},runtime:{sendMessage:rpc},storage:{local:{get:()=>rpc({type:"_get"}),set:(o)=>rpc({type:"_set",o})}},permissions:{request:async()=>true},scripting:{getRegisteredContentScripts:async()=>[]}};';
+const SHIM = 'const rpc=(m)=>fetch("/rpc",{method:"POST",body:JSON.stringify(m)}).then(r=>r.json());const MSG=' + MESSAGES.replace(/\n/g, '') + ';window.chrome={i18n:{getUILanguage:()=>"' + LANG + '",getMessage:(k,a=[])=>MSG[k].message.replace(/[$]([0-9])/g,(_,n)=>a[n-1])},runtime:{sendMessage:rpc},storage:{local:{get:(k)=>rpc({type:"_get",k}),set:(o)=>rpc({type:"_set",o})}},permissions:{request:async()=>true,remove:async()=>true},scripting:{registerContentScripts:async()=>{},unregisterContentScripts:async()=>{}}};';
 const PAGES = {
-  github: '<button id="open" onclick="review.showModal()">Submit review…</button><dialog id="review"><form method="dialog"><textarea></textarea><label><input type="radio" name="reviewEvent" value="comment" checked>Comment</label><label><input type="radio" name="reviewEvent" value="approve">Approve</label><button id="submit" type="submit">Submit review</button></form></dialog><hr><button id="merge"><span>Squash and merge</span></button><button id="confirm">Confirm squash and merge</button><button id="other">Close pull request</button>',
+  github: '<button id="open" onclick="review.showModal()">Submit review…</button><dialog id="review"><form method="dialog"><textarea></textarea><label><input type="radio" name="reviewEvent" value="comment" checked>Comment</label><label><input type="radio" name="reviewEvent" value="approve">Approve</label><button id="submit" type="submit"><span data-component="text"><div>Submit <span>review</span></div></span><span data-component="trailingVisual"><kbd>command enter ⌘⏎</kbd></span></button></form></dialog><hr><button id="merge"><span>Squash and merge</span></button><button id="confirm">Confirm squash and merge</button><button id="other">Close pull request</button>',
   gitlab: '<button id="approve" class="btn btn-confirm" data-testid="approve-button">승인하기</button><button id="revoke" class="btn btn-default" data-testid="approve-button">Revoke approval</button><button id="merge" data-testid="merge-button">Merge</button><form onsubmit="return false"><textarea id="note"></textarea><button id="comment" data-testid="comment-button">Comment</button></form>',
   bitbucket: '<button id="approve" aria-label="Approve this pull request"><span>Approve</span></button><button id="merge">Merge</button><button id="unapprove">Unapprove</button>',
 };
@@ -23,9 +23,9 @@ createServer(async (req, res) => {
     let body = '';
     for await (const c of req) body += c;
     const m = JSON.parse(body);
-    if (m.type === '_get') return res.end(JSON.stringify(await chrome.storage.local.get('settings')));
+    if (m.type === '_get') return res.end(JSON.stringify(await chrome.storage.local.get(m.k)));
     if (m.type === '_set') return res.end(JSON.stringify(await chrome.storage.local.set(m.o) ?? {}));
-    return res.end(JSON.stringify(await send(m)));
+    return res.end(JSON.stringify(await send(m) ?? null));
   }
   if (path === '/src/options.html') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');

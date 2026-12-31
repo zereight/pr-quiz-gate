@@ -39,6 +39,11 @@
     if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) intercept(e, gatedShortcut);
   }, true);
 
+  // 뒤에 있는 리뷰 창이 "바깥을 눌렀다"고 보고 닫히지 않게, 페이지보다 먼저 받아 멈춘다. 브라우저의 기본 동작은 그대로다.
+  for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'touchstart', 'keydown', 'keyup', 'focusin']) {
+    addEventListener(type, (e) => { if (ui && e.composedPath()[0] === ui.host) e.stopImmediatePropagation(); }, true);
+  }
+
   function h(tag, props = {}, ...children) {
     const el = Object.assign(document.createElement(tag), props);
     el.append(...children.filter((c) => c != null));
@@ -57,7 +62,7 @@
       width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; box-sizing: border-box; overflow: hidden; }
     dialog[open] { display: flex; flex-direction: column; }
     dialog::backdrop { background: rgb(0 0 0 / .5); }
-    header { padding: 20px 24px 0; } h2 { font-size: 18px; line-height: 1.4; margin: 0; }
+    header { padding: 20px 24px 0; } h2:focus { outline: none; } h2 { font-size: 18px; line-height: 1.4; margin: 0; }
     .sub { color: var(--sub); font-size: 13px; margin: 4px 0 0; overflow-wrap: anywhere; }
     main { padding: 16px 24px; overflow: auto; overflow-wrap: anywhere; } main p { margin: 0 0 12px; white-space: pre-line; }
     footer { display: flex; gap: 8px; align-items: center; padding: 14px 24px; border-top: 1px solid var(--line); }
@@ -79,23 +84,20 @@
   function openGate(pr, hit) {
     const host = h('pr-quiz-gate');
     const root = host.attachShadow({ mode: 'closed' });
-    const title = h('h2');
+    const title = h('h2', { id: 'title', tabIndex: -1 });
     const sub = h('p', { className: 'sub', textContent: pr.key });
     const main = h('main');
     const foot = h('footer');
     const dialog = h('dialog', {}, h('header', {}, title, sub), main, foot);
-    dialog.setAttribute('aria-label', 'PR Quiz Gate');
+    dialog.setAttribute('aria-labelledby', 'title');
     root.append(h('style', { textContent: CSS }), dialog);
-    // 뒤에 있는 리뷰 창이 "바깥을 눌렀다"고 보고 닫히지 않게 한다.
-    for (const type of ['click', 'mousedown', 'pointerdown', 'keydown', 'keyup', 'focusin']) {
-      host.addEventListener(type, (e) => e.stopPropagation());
-    }
+    host.addEventListener('click', (e) => e.stopPropagation());
     document.documentElement.append(host);
     dialog.showModal();
     let timer;
     const close = () => dialog.close();
     dialog.addEventListener('close', () => { clearInterval(timer); host.remove(); ui = null; });
-    ui = dialog;
+    ui = { host };
 
     const what = t(hit.action);
     const button = (text, onclick, primary) => h('button', { type: 'button', textContent: text, onclick, className: primary ? 'main' : '' });
@@ -105,6 +107,7 @@
       main.replaceChildren(...body.map((b) => (typeof b === 'string' ? h('p', { textContent: b }) : b)));
       main.scrollTop = 0;
       foot.replaceChildren(...actions);
+      title.focus(); // 바뀐 제목을 화면 낭독기가 읽게 한다.
     }
     function busy(heading, text) {
       const clock = h('p', { className: 'sub', textContent: t('seconds', 0) });
@@ -112,13 +115,13 @@
       const from = Date.now();
       timer = setInterval(() => { clock.textContent = t('seconds', Math.round((Date.now() - from) / 1000)); }, 1000);
     }
-    const guard = (step) => async () => {
+    const guard = (step, again = step) => async () => {
       try {
         await step();
       } catch (e) {
         if (!dialog.open) return;
         show(t('failTitle'), [e.message, t('stillBlocked', what)],
-          button(t('openSettings'), () => ask('options').catch(() => {})), button(t('close'), close), button(t('retry'), guard(step), true));
+          button(t('openSettings'), () => ask('options').catch(() => {})), button(t('close'), close), button(t('retry'), guard(again), true));
       }
     };
 
@@ -149,7 +152,7 @@
         t('consentWhere', s.baseUrl, s.model, pr.repoKey),
         ...(s.relay ? [t('consentRelay')] : []),
         t('consentOnce'),
-      ], button(t('cancel'), close), button(t('consentYes'), guard(async () => { await ask('consent', { pr }); await makeQuiz(); }), true));
+      ], button(t('cancel'), close), button(t('consentYes'), guard(async () => { await ask('consent', { pr, baseUrl: s.baseUrl }); await makeQuiz(); }), true));
     });
 
     const makeQuiz = guard(async () => {
@@ -163,9 +166,9 @@
       const count = h('p', { className: 'sub' });
       const submit = button(t('submit'), guard(async () => {
         submit.disabled = true;
-        const result = await ask('grade', { pr, answers });
+        const result = await ask('grade', { pr, id: quiz.id, answers });
         if (dialog.open) review(result, sets);
-      }), true);
+      }, makeQuiz), true);
       const update = () => {
         const n = answers.filter((a) => a != null).length;
         count.textContent = t('answered', n, answers.length);
@@ -174,7 +177,7 @@
       const sets = quiz.questions.map((q, i) => h('fieldset', {}, h('legend', {}, (i + 1) + '. ', rich(q.question)),
         ...q.options.map((text, j) => h('label', {},
           h('input', { type: 'radio', name: 'q' + i, onchange: () => { answers[i] = j; update(); } }), rich(text)))));
-      const partial = quiz.cut ? t('partial', quiz.cut, quiz.files) : null;
+      const partial = [quiz.cut && t('partial', quiz.cut, quiz.files), quiz.notQuizzed].filter(Boolean).join('\n');
       update();
       show(t('solveTitle', what), [partial, ...sets].filter(Boolean), count, button(t('close'), close), submit);
     }

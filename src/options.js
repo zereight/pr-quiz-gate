@@ -1,4 +1,5 @@
 import { PROVIDERS, getSettings } from './settings.js';
+import { addSite, listSites, removeSite } from './sites.js';
 
 const $ = (id) => document.getElementById(id);
 const t = (key, ...args) => chrome.i18n.getMessage(key, args.map(String));
@@ -26,6 +27,7 @@ showProvider();
 
 f.provider.addEventListener('change', () => {
   f.baseUrl.value = PROVIDERS[f.provider.value]?.baseUrl || '';
+  f.baseUrl.setCustomValidity('');
   f.apiKey.value = ''; // 다른 업체로 키가 넘어가지 않게 한다.
   f.model.value = '';
   $('models').replaceChildren();
@@ -43,6 +45,13 @@ function allow(url) {
   const { protocol, hostname } = new URL(url);
   return chrome.permissions.request({ origins: [protocol + '//' + hostname + '/*'] });
 }
+
+// 키와 코드가 암호화 없이 네트워크를 지나지 않게 한다. 이 컴퓨터 안의 서버는 괜찮다.
+f.baseUrl.addEventListener('input', () => {
+  const { protocol, hostname } = URL.parse(f.baseUrl.value) || {};
+  const safe = protocol !== 'http:' || /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(hostname);
+  f.baseUrl.setCustomValidity(safe ? '' : t('oHttps'));
+});
 
 async function ask(type, settings) {
   const res = await chrome.runtime.sendMessage({ type, settings });
@@ -75,17 +84,12 @@ form.addEventListener('submit', async (e) => {
 });
 
 async function renderSites() {
-  const scripts = await chrome.scripting.getRegisteredContentScripts();
-  $('sites').replaceChildren(...scripts.map((s) => {
+  $('sites').replaceChildren(...(await listSites()).map((origin) => {
     const li = document.createElement('li');
     const remove = document.createElement('button');
     remove.textContent = t('oRemove');
-    remove.onclick = async () => {
-      await chrome.scripting.unregisterContentScripts({ ids: [s.id] });
-      await chrome.permissions.remove({ origins: s.matches }).catch(() => {});
-      renderSites();
-    };
-    li.append(s.matches[0], remove);
+    remove.onclick = () => removeSite(origin).then(renderSites);
+    li.append(origin, remove);
     return li;
   }));
 }
@@ -96,7 +100,7 @@ $('site').addEventListener('submit', async (e) => {
   const { protocol, hostname } = new URL(e.target.elements.url.value);
   if (!await allow(e.target.elements.url.value)) { $('siteMsg').textContent = t('oDenied'); return; }
   try {
-    await chrome.scripting.registerContentScripts([{ id: hostname, matches: [protocol + '//' + hostname + '/*'], js: ['src/detect.js', 'src/content.js'], runAt: 'document_start' }]);
+    await addSite(protocol + '//' + hostname);
     e.target.reset();
     $('siteMsg').textContent = t('oAdded');
   } catch (err) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { send } from './chrome-shim.js';
+import { install, send } from './chrome-shim.js';
 import '../src/background.js';
 
 const pr = { platform: 'github', origin: 'https://github.com', repo: 'o/r', number: '1', repoKey: 'github.com/o/r', key: 'github.com/o/r#1', title: 'T' };
@@ -24,19 +24,22 @@ test('동의 → 오답은 막힘 → 전부 정답은 통과 → 새 커밋이�
   assert.equal(await send({ type: 'test', settings }, 'https://github.com'), undefined, '웹페이지 쪽 요청은 받지 않는다');
   assert.match((await send({ type: 'quiz', pr })).error, /not agreed/);
   assert.equal(modelCalls, 0);
-  await send({ type: 'consent', pr });
+  await send({ type: 'consent', pr, baseUrl: 'https://old.example/v1' });
+  assert.match((await send({ type: 'quiz', pr })).error, /not agreed/, '보여준 주소와 설정이 다르면 보내지 않는다');
+  await send({ type: 'consent', pr, baseUrl: settings.baseUrl });
+  assert.equal(await send({ type: 'status', pr }, 'https://evil.example'), undefined, '다른 사이트의 PR은 읽지 않는다');
 
   let z = await quiz();
   assert.deepEqual(Object.keys(z.questions[0]), ['question', 'options'], '정답은 페이지로 보내지 않는다');
   await quiz();
   assert.equal(modelCalls, 1, '다시 열면 같은 문제를 준다');
 
-  assert.equal((await send({ type: 'grade', pr, answers: pick(z, 2) })).data.passed, false);
+  assert.equal((await send({ type: 'grade', pr, id: z.id, answers: pick(z, 2) })).data.passed, false);
   assert.equal((await send({ type: 'status', pr })).data.passed, false);
 
   z = await quiz();
   assert.equal(modelCalls, 2, '틀리면 새 문제를 만든다');
-  assert.equal((await send({ type: 'grade', pr, answers: pick(z) })).data.passed, true);
+  assert.equal((await send({ type: 'grade', pr, id: z.id, answers: pick(z) })).data.passed, true);
   assert.equal((await send({ type: 'status', pr })).data.passed, true);
 
   line = 'const a = 2;';
@@ -46,4 +49,24 @@ test('동의 → 오답은 막힘 → 전부 정답은 통과 → 새 커밋이�
 
   empty = true;
   assert.equal((await send({ type: 'status', pr })).ok, false, '빈 응답을 통과로 보지 않는다');
+});
+
+test('만드는 중에 다시 열어도 퀴즈는 하나이고, 지난 퀴즈로는 채점하지 않는다', async () => {
+  empty = false;
+  line = 'const a = 3;';
+  const before = modelCalls;
+  const [a, b] = await Promise.all([quiz(), quiz()]);
+  assert.equal(modelCalls, before + 1);
+  assert.equal(a.id, b.id);
+  assert.equal((await send({ type: 'grade', pr, id: 'old', answers: pick(a) })).ok, false);
+  assert.equal((await send({ type: 'grade', pr, id: a.id, answers: pick(b) })).data.passed, true);
+});
+
+test('업데이트로 등록이 지워져도 회사용 사이트를 되살린다', async () => {
+  const { addSite } = await import('../src/sites.js');
+  await addSite('https://git.example.com');
+  chrome.scripting.scripts = [];
+  install('update');
+  await new Promise((r) => setTimeout(r, 10));
+  assert.deepEqual(chrome.scripting.scripts.map((s) => s.matches[0]), ['https://git.example.com/*']);
 });

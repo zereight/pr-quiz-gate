@@ -33,7 +33,7 @@
     "message": "This quiz expired. Make a new one."
   },
   "errTimeout": {
-    "message": "The AI did not answer within 3 minutes."
+    "message": "The AI did not answer in time."
   },
   "errNetwork": {
     "message": "Could not reach the server. Check the AI server address and your network."
@@ -168,7 +168,7 @@
     "message": "Get a key"
   },
   "oOllama": {
-    "message": "Ollama must allow browser extensions. Start it with OLLAMA_ORIGINS=chrome-extension://*"
+    "message": "Start Ollama with OLLAMA_ORIGINS=chrome-extension://* so this extension can connect, and OLLAMA_CONTEXT_LENGTH=16384 so it can read the whole change."
   },
   "oModel": {
     "message": "Model"
@@ -223,5 +223,14 @@
   },
   "oMagpie": {
     "message": "Start Magpie on this computer first. Code goes to the account Magpie picks for the model. Some providers do not allow subscription accounts in other apps, so choose a model that uses an API key."
+  },
+  "errEmpty": {
+    "message": "The AI returned an empty answer. Choose another model."
+  },
+  "notQuizzed": {
+    "message": "Not covered by the quiz ($1): $2"
+  },
+  "oHttps": {
+    "message": "Use https. Plain http is allowed only for a server on this computer."
   }
 }
