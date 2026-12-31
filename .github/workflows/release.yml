@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check that the tag matches the manifest version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(jq -r .version manifest.json)
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG does not match manifest version $version"
+            exit 1
+          fi
+      - run: npm test
+      - run: zip -qr pr-quiz-gate.zip manifest.json _locales icons src
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" pr-quiz-gate.zip --clobber
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension
+          path: pr-quiz-gate.zip
+
+  store:
+    needs: package
+    # Skipped until the store is set up (see RELEASING.md). Pre-releases never go to the store.
+    if: vars.CWS_EXTENSION_ID != '' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    environment: chrome-web-store
+    permissions:
+      id-token: write
+    env:
+      ITEM: publishers/${{ vars.CWS_PUBLISHER_ID }}/items/${{ vars.CWS_EXTENSION_ID }}
+      API: https://chromewebstore.googleapis.com
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: extension
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+      - name: Upload and submit for review
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          call() { curl -sS --fail-with-body -H "Authorization: Bearer $TOKEN" "$@"; }
+          res=$(call -X POST -T pr-quiz-gate.zip "$API/upload/v2/$ITEM:upload") || { echo "$res"; exit 1; }
+          state=$(jq -r .uploadState <<<"$res")
+          for _ in $(seq 30); do
+            [ "$state" = IN_PROGRESS ] || break
+            sleep 10
+            res=$(call "$API/v2/$ITEM:fetchStatus") || { echo "$res"; exit 1; }
+            state=$(jq -r .lastAsyncUploadState <<<"$res")
+          done
+          if [ "$state" != SUCCEEDED ]; then
+            echo "::error::Upload ended as $state"; echo "$res"; exit 1
+          fi
+          call -X POST "$API/v2/$ITEM:publish"
